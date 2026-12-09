@@ -47,16 +47,17 @@ DESC_IMG = {
 ESTILO = (
     "3D animated feature film in the art style of Pixar's \"Up\" (2009): caricatured characters built from bold simple "
     "shapes, exactly as in their reference sheets; soft painterly surfaces, warm storybook palette, soft cinematic light "
-    "with a warm rim light, shallow depth of field. REAL CHARACTER ANIMATION, not a moving picture: full-body cartoon "
-    "acting with strong readable poses, anticipation before every big move, squash and stretch, overshoot and settle, "
-    "follow-through on hair, clothes and lanyard, secondary actions; snappy cartoon timing between strong poses, short holds "
-    "for the comic beats; 24 fps, never slow motion. The camera is operated like in an animated feature: it follows and "
-    "frames the action, then settles before anyone speaks. Every character keeps exactly the face, shape, proportions and "
-    "outfit of their sheet. THE SET IS ALIVE (like the reference ads): characters keep touching and using the props of "
-    "the story while they act and talk, the set reacts to the comedy (things wobble, droop, flap, rattle), and in every "
-    "shot something small keeps moving in the background (steam from cups, papers, blinds, a fan, flickering screens, "
-    "light through the window, passing colleagues in the office), never a frozen still background. Vertical 9:16. No "
-    "on-screen text, no subtitles, no music.")
+    "with a warm rim light, shallow depth of field. Lively animator character acting: full-body cartoon acting with strong "
+    "readable poses, crisp anticipation before every big move, squash and stretch, overshoot and settle, follow-through on "
+    "hair, clothes and lanyard, secondary actions; snappy rhythmic cartoon timing between strong poses, short comic beats, "
+    "brisk true-to-life 24 fps speed. The camera is operated like in an animated feature: it follows and frames silent "
+    "action smoothly and settles rock-steady before anyone speaks. Every character keeps exactly the face, shape, proportions "
+    "and outfit of their sheet. The set stays alive in every shot: characters touch and interact with story props while "
+    "acting and speaking, the environment reacts physically to the comedy (props wobble, droop, flap, rattle), and something "
+    "real in the background stays gently in motion (steam from cups, papers, blinds, oscillating fan, flickering screens, "
+    "window breeze). Vertical 9:16 composition, clean borderless animation frame, pure visual storytelling. Dry un-scored "
+    "on-set boom-mic production audio only: raw dialogue voices and realistic physical foley, natural room air between lines "
+    "without any background music or musical score.")
 
 _VAPOR = (
     "The bad smell is shown ONLY as a STEADY, gentle stream of thin translucent NEON-GREEN cartoon stink vapour that keeps "
@@ -80,25 +81,32 @@ LIMPO = ("NO SMELL ANY MORE: Lucas's shirt is completely DRY and CLEAN, no sweat
 LIMPO2 = ("FRESH AND CLEAN NOW: Lucas's shirt is crisp, dry and spotless; the air in this scene is perfectly clear and "
           "fresh, with nothing coming out of him; his skin and fingers look completely normal and clean.")
 
-LIPSYNC = ("Lip-sync each line only on its speaker, from the first word, said once; everyone else keeps the mouth closed. "
-           "Vocal sounds (sniffs, coughs, breaths, laughs) happen only where they are in {AUD}. Actions land on their sounds.")
-FIM = "After the last shot there is no new shot: it simply holds on the last framing with small natural movement until the end."
+LIPSYNC = ("Lip-sync each line strictly on its assigned speaker from the very first word, spoken smoothly once; everyone else "
+           "keeps lips softly closed with gentle micro-breathing. Vocal sounds (sniffs, coughs, breaths, laughs) happen strictly "
+           "where they occur in {AUD}. Actions land on their sounds.")
+FIM = "After the last shot holds, keep subtle natural breathing and gentle ambient life until the very end."
 
 
-def take(tid, titulo, dur, els, imgs, falas, regra, planos, extra=""):
-    """falas: [(ini, fim, QUEM, texto, nota)]; planos: [(ini, fim, texto)]."""
+def take(tid, titulo, dur, els, imgs, falas, regra, planos, extra="", cantado_beats=None):
+    """falas: [(ini, fim, QUEM, texto, nota)]; planos: [(ini, fim, texto)]; cantado_beats: [(ini, fim)] opcional."""
     chave = " ".join(f"{{EL:{e}}} = {NOMES[e]}." for e in els) + " " + " ".join(
         f"{{IMG:{i}}} = {DESC_IMG[i]}." for i in imgs)
-    if falas:
-        som = "Soundtrack: {AUD} is the exact soundtrack of this scene in Brazilian Portuguese. " + " ".join(
+    if cantado_beats:
+        marcos = ", ".join(f"Beat {k + 1} ({a:.2f}-{b:.2f} s)" for k, (a, b) in enumerate(cantado_beats))
+        som = ("Audio Track: {AUD} is the sung narrator soundtrack in Brazilian Portuguese. Characters on screen keep lips "
+               "silent for singing (moving mouths only for breaths, surprise, or yawns). Hit each physical beat right on the "
+               f"vocal phrasing of {{AUD}}: {marcos}.")
+    elif falas:
+        som = ("Production Audio: {AUD} is the exact dry un-scored Brazilian Portuguese boom-mic location recording of this "
+               "scene (raw dialogue and physical foley only, zero background music or musical score). ") + " ".join(
             f"From {a:.1f} to {b:.1f} s {q}{(' ' + n) if n else ''} says: \"{t}\"." for a, b, q, t, n in falas) + " " + LIPSYNC
     else:
-        som = ("Soundtrack: {AUD} is the exact soundtrack of this scene (sound effects and ambience only): nobody speaks, "
-               "every mouth stays closed. Actions land on their sounds.")
+        som = ("Production Audio: {AUD} is the exact dry un-scored location recording of this scene (physical foley and "
+               "room air only, zero background music or musical score): everyone keeps lips softly closed. Actions land on their sounds.")
     n = len(planos)
     corpo = [f"[{a:.1f}-{b:.1f}s] Shot {k + 1}: {t}" for k, (a, b, t) in enumerate(planos)]
     prompt = ["REFERENCE KEY: " + chave.strip(), som] + ([regra] if regra else []) + ([extra] if extra else []) + [
-        f"A comedy scene in {n} shots with clean hard cuts:" if n > 1 else "One single continuous shot:"] + corpo + [FIM]
+        f"A scene in {n} shots with clean hard cuts:" if n > 1 else "One single continuous shot:"] + corpo + [FIM]
     return {"id": tid, "titulo": titulo, "duracao": dur, "elementos": els, "imagens": imgs,
             "audio": f"../audio/guia/t{tid[1:3]}.wav", "prompt": prompt, "_planos": n}
 

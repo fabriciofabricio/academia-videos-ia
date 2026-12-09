@@ -39,6 +39,8 @@ INICIO = {}       # take -> segundo em que começa (padrão 0)
 ATO = [("a1_fedor", ["t01", "t02", "t03", "t04", "t05"]), ("a2_casa", ["t06", "t07", "t08", "t09"]),
        ("a3_romance", ["t10", "t11", "t12", "t13", "t14"])]
 ALT = "--alt" in sys.argv   # final alternativo: carro na direção do casal, clarão, preto com a batida (sem cartela)
+AUDIO_ORIG = "--audio-orig" in sys.argv   # mantém o áudio original de cada take (sem Demucs, sem ElevenLabs, sem trilha externa)
+COM_MUSICA = ("--sem-musica" not in sys.argv) and not AUDIO_ORIG
 if ALT:
     TAKE["t15"] = "u15a"
     ATO = ATO[:2] + [("a3_romance", ["t10", "t11", "t12", "t13", "t15"])]
@@ -115,6 +117,15 @@ def falas(t):
 
 def audio_take(t, ini, fim, suf="", ultimo=True, extra=0.0):
     """voz (ElevenLabs deslocado ou voz do take) + fundo do take + ambiente -> wav do trecho [ini, fim] e a voz sozinha."""
+    sai, sai_voz = SEG / f"{t}{suf}_audio.wav", SEG / f"{t}{suf}_voz.wav"
+    if AUDIO_ORIG:
+        total = fim - ini + extra
+        fo = max(total - 0.012, 0.0)
+        run("-ss", f"{ini:.3f}", "-to", f"{fim:.3f}", "-i", str(takes_arq(t)), "-vn",
+            "-af", f"aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:{total:.3f},afade=t=in:d=0.012,afade=t=out:st={fo:.3f}:d=0.012",
+            "-ar", "44100", "-ac", "2", str(sai))
+        sai_voz.write_bytes(sai.read_bytes())
+        return sai, sai_voz, ["áudio original do take"]
     voz_take, fundo = separar(t)
     lista, tk = falas(t)
     pp = pares(t)
@@ -309,26 +320,29 @@ def main():
     cena, fala = R / "cena.wav", R / "fala.wav"
     concat_wav(auds, cena)
     concat_wav(vozes, fala)
-    # música por ato, abaixando sob a fala
-    ent, fil, rot = [], [], []
-    atos = [(tema, [t for t in ts if t in ordem]) for tema, ts in ATO]
-    atos = [(tema, ts) for tema, ts in atos if ts]
-    for i, (tema, ts) in enumerate(atos):
-        a0 = next(x["ini"] for x in linha if x["take"] == ts[0])
-        a1 = next(x["fim"] for x in linha if x["take"] == ts[-1])
-        ent += ["-stream_loop", "-1", "-i", str(BASE / "audio" / "trilha" / f"{tema}.mp3")]
-        dd = a1 - a0
-        fo = 0.08 if (ALT and tema == "a3_romance") else 1.2   # no ALT a música morre seca no clarão
-        fil.append(f"[{i}:a]atrim=0:{dd:.3f},afade=t=in:d=0.8,afade=t=out:st={max(dd - fo, 0):.3f}:d={fo},"
-                   f"adelay={int(a0 * 1000)}|{int(a0 * 1000)}[m{i}]")
-        rot.append(f"[m{i}]")
-    n = len(atos)
-    ent += ["-i", str(fala), "-i", str(cena)]
-    fil.append(f"{''.join(rot)}amix=inputs={n}:duration=longest:normalize=0,volume=0.30[mus]")
-    fil.append(f"[mus][{n}:a]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[mduck]")
-    fil.append(f"[{n + 1}:a][mduck]amix=inputs=2:duration=first:normalize=0[o]")
     bruto_wav, final_wav = R / "mix_bruto.wav", R / "mix.wav"
-    run(*ent, "-filter_complex", ";".join(fil), "-map", "[o]", "-ar", "48000", str(bruto_wav))
+    if COM_MUSICA:
+        # música por ato, abaixando sob a fala
+        ent, fil, rot = [], [], []
+        atos = [(tema, [t for t in ts if t in ordem]) for tema, ts in ATO]
+        atos = [(tema, ts) for tema, ts in atos if ts]
+        for i, (tema, ts) in enumerate(atos):
+            a0 = next(x["ini"] for x in linha if x["take"] == ts[0])
+            a1 = next(x["fim"] for x in linha if x["take"] == ts[-1])
+            ent += ["-stream_loop", "-1", "-i", str(BASE / "audio" / "trilha" / f"{tema}.mp3")]
+            dd = a1 - a0
+            fo = 0.08 if (ALT and tema == "a3_romance") else 1.2   # no ALT a música morre seca no clarão
+            fil.append(f"[{i}:a]atrim=0:{dd:.3f},afade=t=in:d=0.8,afade=t=out:st={max(dd - fo, 0):.3f}:d={fo},"
+                       f"adelay={int(a0 * 1000)}|{int(a0 * 1000)}[m{i}]")
+            rot.append(f"[m{i}]")
+        n = len(atos)
+        ent += ["-i", str(fala), "-i", str(cena)]
+        fil.append(f"{''.join(rot)}amix=inputs={n}:duration=longest:normalize=0,volume=0.30[mus]")
+        fil.append(f"[mus][{n}:a]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[mduck]")
+        fil.append(f"[{n + 1}:a][mduck]amix=inputs=2:duration=first:normalize=0[o]")
+        run(*ent, "-filter_complex", ";".join(fil), "-map", "[o]", "-ar", "48000", str(bruto_wav))
+    else:
+        run("-i", str(cena), "-ar", "48000", "-ac", "2", str(bruto_wav))
     # loudnorm em 2 passadas (linear): bate -14 LUFS de verdade
     med = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(bruto_wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
                           "-f", "null", "-"], capture_output=True, text=True).stderr

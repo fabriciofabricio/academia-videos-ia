@@ -145,8 +145,14 @@ python ferramentas/montar.py video                       # render/final.mp4 + re
   nenhum segmento está mais velho que a fonte (imagem/clipe).
 - Legenda: Montserrat Black 88, y 1300, maiúsculas, a palavra cantada amarela e 116%, destaques (marca, produto) em verde.
 
-## 9. Entrega
+## 9. Entrega (Colab) e adaptação para Seedance 2.5
 `render/final.mp4` (ia3: 1080×1920, 30 fps, 3min29s, −14 LUFS) e `sem_legenda.mp4`. Atualize `PROGRESSO.md`.
+
+> **Se o vídeo cantado for gerado no Seedance 2.5** (`modelos-de-prompt/take-seedance.md` §2):
+> - Use **referências separadas** (ficha 3 painéis + cenário vazio + efeito + trecho do MP3 em `{AUD}`), nunca quadro inicial composto;
+> - Escreva **`Audio Track:`** informando os **segundos exatos das frases cantadas** (`Beat 1 (0.28-3.38 s), Beat 2 (3.76-6.06 s)...`) para o modelo não animar em câmera lenta seguindo só o piano;
+> - Comece o **Plano 1 já com ação contínua** usando objetos do cenário (ventilador oscilando, cortina, copo) e ancore closes por **OTS**;
+> - Use **texto 100% positivo** (proibido `"never slow motion"`, `"no subtitles"`) e **nunca cole versos ou ações de despir/beijo na cama** no prompt (dispara moderação 20114 / Community Guidelines).
 
 ---
 

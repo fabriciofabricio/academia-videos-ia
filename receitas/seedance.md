@@ -78,23 +78,23 @@ livro de histórias (bloco `UP` em `projetos/<nome>/ferramentas/estilo_imagens.p
 5. Folha única com tudo (`revisao_up_tudo.jpg`) para aprovação em uma olhada.
 
 ## 4. Prompt do take (`projetos/<nome>/ferramentas/plano_takes.py`)
-`take(id, título, duração, elementos, imagens, falas, regra, planos, extra)` monta:
+`take(id, título, duração, elementos, imagens, falas, regra, planos, extra, cantado_beats=None)` monta:
 - **REFERENCE KEY**: `{EL:...}` para personagens e `{IMG:...}` para cenários, objetos e efeitos.
-- **Soundtrack**: "{AUD} is the exact soundtrack… From 6.2 to 8.7 s BIA says: …", mais a regra de lip-sync (só quem fala mexe a
-  boca, sons vocais só onde estão na guia).
-- **Regra do lugar** (posições fixas na mesa, quem está à direita de quem; exceções escritas, ex. cadeira vazia no T11).
+- **Áudio sem música inventada (`Production Audio:` vs `Soundtrack:`):** **nunca** escreva `"Soundtrack:"` em takes de diálogo/drama, porque essa palavra faz o Seedance compor trilha musical dramática por cima das falas. Use sempre **`Production Audio:`** (`"{AUD} is the exact dry un-scored Brazilian Portuguese boom-mic location recording... zero background music or musical score"`), mais a regra de lip-sync (só quem fala mexe a boca, sons vocais só onde estão na guia).
+- **Vídeo cantado (Suno):** use **`Audio Track:`** com os **segundos exatos das frases musicais** (`Beat 1 (0.28-3.38 s), Beat 2 (3.76-6.06 s)...`), nunca apenas *"actions land on the beats"* genérico (senão o Seedance segue o piano em câmera lenta) e nunca colando versos sensíveis na cama (moderação).
+- **Regra do lugar** (posições fixas na mesa, esquerda/direita por marcos físicos do cenário vazio; repetir ordem `1st/2nd/3rd` em planos médios com fundo compartilhado).
 - **Planos** `[a–b s] Shot n:` com câmera, atuação e objetos. O que funcionou:
-  - atuação de animador: antecipação, pose exagerada ("anda como brinquedo de corda", "pega o copo como um T-rex"),
-    gota de suor, sorriso amarelo que treme;
-  - **cenário vivo**: objetos na mão, colegas reagindo ao fundo, o cenário reage (planta murcha, ventilador tosse,
-    calendário folheia, cadeira rola);
-  - **câmera assenta antes da fala** ("the camera settled") e só se mexe nos planos sem fala;
+  - **texto 100% positivo:** nunca escreva `"never slow motion"`, `"slowly"`, `"never looking into the camera lens"`, `"eyes WIDE OPEN"`, `"no subtitles"` ou `"no music"` no prompt de vídeo. Escreva `"brisk true-to-life 24 fps speed"`, `"natural gentle blinks"`, `"clean borderless picture"`;
+  - **Plano 1 já vivo desde 0.0 s:** nunca comece com pose estática (*"sits looking at him"*); dê micro-ações contínuas com objetos reais do cenário vazio (ventilador oscilando, cortina, copos, celular) + reação em cadeia **no mesmo plano** antes do corte;
+  - **closes ancorados:** mantenha ombro desfocado do colega (OTS) ou borda da mesa/cama em primeiro plano para ninguém flutuar no vazio;
+  - atuação de animador: antecipação, pose exagerada ("anda como brinquedo de corda", "pega o copo como um T-rex"), gota de suor, sorriso amarelo que treme;
+  - **câmera assenta `>= 0,3 s` antes da fala** ("the camera settled") e só se mexe nos planos sem fala;
   - planos de ~1,5–4 s, 3 a 5 por geração;
-  - termina com "After the last shot there is no new shot…".
+  - termina com *"After the last shot holds, keep subtle natural breathing and gentle ambient life until the very end."* (positivo).
 - **Efeito do fedor** (aprovado): vapor verde **contínuo e suave, como vapor de café**, só das axilas; nunca puff/jato
   ("parece que ele tá peidando pelo sovaco" foi reprovado). Depois do produto: bloco `LIMPO` (sem fumaça, camisa seca)
   e frescor = folhinhas e gotas, nunca névoa.
-- **Mudou imagem ou prompt? Novo id** (u05b → u05c): o `estado.json` guarda `id@modelo`, e o upload é cacheado pelo sha.
+- **Mudou imagem ou prompt? Novo id** (u05b → u05c): o `estado.json` guarda `id@modelo`, e o upload é cacheado pelo sha. Nunca apagar take já gerado no canvas (arquive versões antigas fora da linha ativa).
 
 ## 5. Geração e conferência
 ```
@@ -133,12 +133,16 @@ python projetos/<nome>/ferramentas/fila.py u05c u06c ...          # gerar_web (m
 5. Novo id a cada mudança; nunca reaproveite nó com prompt alterado.
 6. Roupas diferentes para ocasiões diferentes = ficha nova (elemento novo), nunca só texto no prompt.
 7. Prefira resolver na montagem (cortar o meio de um take, fala fora de quadro) a regerar um take aprovado.
-8. **Erro 20114** (o nó falha em ~1 min, sem cobrar, `canRegenerate: true`) = **filtro de conteúdo**. No ia11, "ele se levanta
-   estendendo a mão atrás dela, que vai embora" caiu 3 vezes. Reescrever a ação sem homem perseguindo/agarrando mulher
-   resolveu de primeira (u05d). Tentar de novo o mesmo texto não adianta, e o nó falho fica marcado: use id novo.
-9. **Não cite o que você não quer ver.** "clean, no green, no smoke" pôs verde nos dedos (u10b). Descrever só o positivo
-   ("plain pink skin, crystal-clear air", bloco `LIMPO2`) resolveu (u10c).
+8. **Erro 20114 / Community Guidelines** (o nó falha em ~1 min ou bloqueia pós-geração) = **filtro de conteúdo**. Além de homem perseguindo/agarrando mulher, também bloqueia **letras ou descrições de tirar roupa/camisa ou beijo em cena de cama** (mesmo mantendo o personagem vestido). Descreva gestos leves com roupa completa e sem citar versos sensíveis; o nó falho fica marcado: use id novo.
+9. **Não cite o que você não quer ver (regra geral anti-viés).** `"clean, no green, no smoke"` pôs verde nos dedos (u10b); `"never slow motion"` deixou animação em câmera lenta (u01c); `"never at the camera lens"` / `"WIDE OPEN"` travaram o olhar de atores realistas (ia12); `"Soundtrack:"` fez a IA inventar música. Descreva sempre **100% em positivo**.
 10. Confira cada take numa folha de quadros logo que ele baixa (as do ia11 estão em `projetos/<nome>/seedance/folha_*.jpg`).
+
+### 7.1 Lições específicas do Fotorrealista (ia12)
+1. **Cenários SEMPRE vazios nas referências (`{IMG:...}`):** nunca anexe planta baixa com gente posada nem quadro de cena pronto — trava olhares fixos na referência.
+2. **Pele negra/morena natural:** nunca use `"luminous"` (dá brilho plástico de IA); use `"natural unretouched matte-satin skin with real pores and gentle realistic daylight shadows, zero glossy shine"`.
+3. **Sem reflexo em vidro e com água parada:** nunca peça `"reflection in glass"` em tomada aberta (cria rosto fantasma); para piscina/lago sem ninguém dentro, peça `"completely still mirror-like water"` e zere `no_vocals` bruto na montagem para eliminar respingos de IA.
+4. **Mãos livres, chão e diversidade:** copo/celular na mão externa (sem tampar roupa/decote); pegar objeto no chão com `28mm` + `"generous headroom"` + levantar girando no mesmo plano; fichas do mesmo sexo precisam de contraste forte (etnia, cabelo, barba, roupa); J-cut não deve começar fala rápida antes de ~2,2 s de caminhada.
+5. **Montagem limpa:** pode preservar o áudio nativo (`--audio-orig`) e remover gaguejos de IA com cortes secos (`CORTES`) em vez de deixar a boca mexendo no mudo.
 
 ---
 

@@ -71,12 +71,13 @@ SOM
 - as escolhas que ele tomou nos campos com `?`;
 - a lista de planos.
 
-Exemplo de DNA de estilo:
+Exemplo de DNA de estilo (100% positivo para Seedance 2.5 — evita que negativas atraiam pele plástica, legendas falsas ou música):
 > Ultra-photorealistic live-action footage shot on an ARRI Alexa 35, 35/50/85 mm lenses, shallow depth of field, motivated
-> natural light, natural skin texture with visible pores, subtle film grain, 24 fps, true-to-life motion speed, natural
-> blinking and breathing, restrained realistic acting. NOT CGI, no beauty filter, no plastic skin, no morphing. Every
-> character keeps exactly the face, hair and outfit of their reference in every shot. No on-screen text, no subtitles, no
-> logos, no watermark, no music.
+> natural light, natural skin texture with visible pores (and natural unretouched matte-satin skin on brown/Black skin tones,
+> zero glossy shine), subtle film grain, 24 fps brisk true-to-life motion speed, natural gentle blinking and breathing,
+> candid three-quarter eyelines toward scene partners or objects. Every character keeps exactly the face, hair and outfit
+> of their reference in every shot. Clean borderless picture, pure visual storytelling. Dry un-scored on-set boom-mic
+> production audio only: raw dialogue voices and realistic physical foley without any background music or musical score.
 
 ---
 
@@ -247,7 +248,7 @@ cinematográfica clara, nunca para encher.
 
 - **Trilha-guia do bloco, a forma preferida:**
   - É **um só arquivo** com falas do ElevenLabs, efeitos e ambiente, cada um no tempo exato do plano.
-  - Entra como `{AUD}` com "is the exact soundtrack of this scene".
+  - Entra como `{AUD}` com `Production Audio: {AUD} is the exact dry un-scored boom-mic location recording of this scene` (evite escrever `"Soundtrack:"` ou `"no music"`, pois `"Soundtrack:"` induz música dramática inventada por cima da fala).
   - Ocupa uma vaga só e respeita a soma de 30 s.
   - Faz o Seedance sincronizar a boca **e** a ação com o som: a porta abre no rangido, o corte cai na batida.
   - O `dreamina.py` monta a parte das falas (`falas: [[ID, s]]`). Efeitos e ambiente se juntam com `sfx_mix.py` antes,
@@ -738,7 +739,7 @@ Faça localmente com ffmpeg. O vídeo de referência usa o CapCut.
   "sequencias": [
     {"id": "B1", "titulo": "Emboscada", "duracao": 16, "elementos": ["EVE"], "imagens": ["SELVA", "Q1", "Q2"],
      "videos": ["CAM2"], "audio": "audio/B1_trilha_guia.wav",
-     "prompt": ["REFERENCE KEY: ...", "Soundtrack: {AUD} is the exact soundtrack ...",
+     "prompt": ["REFERENCE KEY: ...", "Production Audio: {AUD} is the exact dry un-scored location recording ...",
                 "[0.0-3.5s] Shot 1: framing follows {IMG:Q1} ...", "[3.5-8.0s] Shot 2: camera follows {VID:CAM2} ..."]},
     {"id": "B2", "titulo": "Fuga", "duracao": 18, "elementos": ["EVE"], "imagens": ["SELVA"],
      "videos": ["PONTE_B1"], "falas": [["E02", 1.0]],

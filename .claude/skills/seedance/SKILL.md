@@ -10,8 +10,7 @@ ia11 em `projetos/<nome>/ferramentas/`: adapte os blocos marcados no `moldes/see
 
 1. **Trilha-guia (etapa 7):** troque os `TAKES` e `EFEITOS` do `filme.py` pelo seu roteiro (os ids das falas são os do
    `roteiro.json`) e rode `python projetos/<nome>/ferramentas/trilhas_guia.py`. Níveis: fala −22, efeito −30, ambiente −38 LUFS.
-2. **Prompt de animador:** adapte o `plano_takes.py` (elementos, imagens, planos). Regras: 3 a 5 planos de 1,5 a 4 s, atuação de
-   animador, cenário vivo, câmera parada na fala, só o positivo do que deve aparecer. Rode-o: sai `seedance/takes.json`.
+2. **Prompt de animador:** adapte o `plano_takes.py` (elementos, imagens, planos) seguindo `modelos-de-prompt/take-seedance.md`. Regras obrigatórias: 3 a 5 planos de 1,5 a 4 s, Plano 1 já com ação contínua (sem pose estática), objetos reais do cenário em movimento, OTS/âncora espacial em closes, câmera parada `>= 0,3 s` antes da fala e **texto 100% positivo** (proibido `"never slow motion"`, `"never at the camera lens"`, `"eyes WIDE OPEN"`, `"no subtitles"`, `"no green"` e `"Soundtrack:"` em diálogo — use `Production Audio:` para áudio seco ou `Audio Track:` com os segundos exatos `Beat 1 (a-b s)...` no cantado, sem letras sensíveis de moderação). Rode-o: sai `seedance/takes.json`.
 3. `python seedance/dreamina.py preparar projetos/<nome>/seedance/takes.json --ids u01` e `orcar` (nada disso gasta).
    Mostre o custo ao aluno e peça ok com teto (`--teto`) antes de gerar em `seedance_2.5_draft` (480p). Só promova para 1080p após aprovar o rascunho (validade de 7 dias).
 4. **Take 1 (etapa 8):** `python projetos/<nome>/ferramentas/fila.py projetos/<nome>/seedance/takes.json u01`. Folha de

@@ -26,27 +26,42 @@ atmosphere. Readable, uncluttered, like a set designed for animation, not a phot
 NOT 2D.
 ```
 
-## Fotorrealista (ia6, Colab LTX-2.5)
-Cena:
+## Fotorrealista (ia6 / ia12 — Colab LTX-2.5 e Seedance 2.5)
+Cena (imagem estática / referência):
 ```
 RENDER STYLE (most important): an ULTRA-PHOTOREALISTIC still frame from a high-end live-action TV commercial, shot on an
 ARRI Alexa cinema camera with a 35-50mm lens. Real people with natural skin texture: visible pores, fine lines, slight
-redness, peach fuzz, realistic subsurface scattering, natural catchlights in the eyes, individual hair strands. Natural
-motivated lighting, shallow depth of field with soft creamy background bokeh, realistic color grading, very subtle film
-grain. It must look like a real photograph of real people, NOT CGI, NOT a 3D render, NOT an illustration, NOT airbrushed,
-no plastic or waxy skin, no over-sharpening.
+redness, peach fuzz, realistic subsurface scattering, natural catchlights in the eyes, individual hair strands. For brown
+and Black skin tones, use natural unretouched matte-satin skin with real pores and gentle realistic daylight shadows,
+zero glossy shine. Natural motivated lighting, shallow depth of field with soft creamy background bokeh, realistic color
+grading, very subtle film grain. It must look like a real photograph of real people, NOT CGI, NOT a 3D render, NOT an
+illustration, NOT airbrushed, no plastic or waxy skin, no over-sharpening.
 Characters must look exactly like their attached reference photos (same face, age, hair, beard, skin, body and clothes).
 Only the people described are in sharp focus; background people (if any) are blurred and nobody else stands between the
 camera and the main characters. Natural anatomy: exactly five fingers per hand. Keep faces and the key action in the upper
 two thirds of the frame. No text, no letters, no logos, no team crests, no readable signs, no watermark. Vertical 9:16.
 ```
+Estilo no prompt de vídeo do Seedance 2.5 (somente termos positivos):
+```
+Photorealistic Brazilian contemporary live-action cinema drama, shot on ARRI Alexa with 35mm and 85mm prime cinema lenses,
+shallow depth of field (f/1.8) with soft creamy bokeh background, rich natural skin texture with visible pores and subtle
+sheen, fine organic 35mm film grain, motivated natural sunlight or warm practical light matching the real environment behind
+every character. Authentic human behavior at brisk true-to-life 24 fps speed (natural gentle blinking, soft chest breathing,
+hands naturally holding real props, candid three-quarter eyelines toward scene partners or objects, soft breeze moving
+hair and foliage). The camera moves gently only during silent action and settles rock-steady before every line; vertical
+9:16 composition placing eyes and faces in the upper two-thirds, clean borderless picture, pure visual storytelling. Dry
+un-scored on-set boom-mic production audio only: raw dialogue voices and realistic physical foley, natural outdoor or room
+air between lines without any background music or musical score.
+```
 Ficha:
 ```
 an ULTRA-PHOTOREALISTIC studio portrait photograph of a real person, shot on a full-frame camera with an 85mm lens, soft
-even key light. Natural skin texture with visible pores and the real marks of the person's age and lifestyle (as
-described), individual hair strands, natural eyes with catchlights. NOT CGI, NOT a 3D render, NOT an illustration, NOT
-airbrushed, no beauty filter.
+even key light. Natural skin texture with visible pores (and natural matte-satin finish on brown/Black skin tones, zero
+plastic sheen) and the real marks of the person's age and lifestyle (as described), individual hair strands, natural eyes
+with catchlights. NOT CGI, NOT a 3D render, NOT an illustration, NOT airbrushed, no beauty filter.
 ```
+
+> **Atenção:** no bloco de **imagem** (ChatGPT/Gemini), negações de estilo como `"NOT CGI, no watermark"` funcionam bem; já no **vídeo do Seedance 2.5**, evite qualquer frase negativa (`"never slow motion"`, `"no subtitles"`, `"never at the camera lens"`, `"eyes WIDE OPEN"`, `"luminous"` em pele escura) e escreva só o comportamento positivo desejado.
 
 ## Cutscene de PS2 (ia5)
 O bloco completo (cena e ficha) está em `moldes/colab-ps2/modelos/imagens.json` (`estilo_cena`, `estilo_ficha`). O ponto

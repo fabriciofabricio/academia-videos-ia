@@ -80,12 +80,13 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 - Os modelos saem em "câmera lenta": acelere 1,15 a 1,3× os planos sem fala. Nunca escreva "slowly" no prompt.
 - Transição dentro da imagem (corte no movimento, gesto que continua). Nada de efeito de editor (xfade).
 
-**Seedance 2.5 pelo Dreamina** (`receitas/seedance.md`, `seedance/LEIA-ME.md`)
-- Método próprio (aula t7-a8): takes por **referência separada, sem quadro inicial pronto** (cenário vazio + ficha em 3 painéis + objetos + efeito + áudio-guia), com 3 a 5 planos curtos por geração, atuação descrita como animador e **texto 100% positivo** (não citar o que não quer ver).
-- Faça um take por vez em `seedance_2.5_draft` 480p. Itere o take 1 até ficar perfeito e só depois solte a fila; só promova para 1080p os takes aprovados (prazo de 7 dias).
+**Seedance 2.5 pelo Dreamina** (`receitas/seedance.md`, `modelos-de-prompt/take-seedance.md`, `seedance/LEIA-ME.md`)
+- Método próprio (aula t7-a8): takes por **referência separada, sem quadro inicial pronto** (cenário vazio + ficha em 3 painéis + objetos + efeito + áudio-guia), com 3 a 5 planos curtos por geração, atuação descrita como animador e **texto 100% positivo** (proibido escrever `"never slow motion"`, `"never at the camera lens"`, `"eyes WIDE OPEN"`, `"no subtitles"`, `"no green"` ou `"Soundtrack:"` em diálogo — use `"Production Audio:"` para áudio seco sem música inventada, e `"brisk true-to-life 24 fps speed"`).
+- **Ritmo vivo no Plano 1 e cantado:** Plano 1 já começa com gesto físico contínuo + objetos vivos do cenário (nunca pose parada); em formato cantado (Suno), passe `Beat 1 (a–b s)...` com os segundos exatos das frases no prompt (sem colar versos sensíveis na cama) e ancore closes por OTS para ninguém flutuar no nada.
+- **Fotorrealista:** pele negra/morena sem `"luminous"` (`natural unretouched matte-satin skin, zero glossy shine`), zero `"reflection in glass"`, piscina vazia com `"still mirror-like water"`, copo/celular na mão externa sem tampar o corpo, diversidade entre fichas do mesmo sexo e `28mm` + `"generous headroom"` para abaixar no chão.
+- Faça um take por vez em `seedance_2.5_draft` 480p. Itere o take 1 até ficar perfeito e só depois solte a fila; nunca apague takes já gerados no canvas (arquive); só promova para 1080p os takes aprovados (prazo de 7 dias).
 - Rode sempre `orcar` antes de gerar. Créditos só com o ok do aluno e com teto (`--teto`).
-- Erro 20114 é o filtro de conteúdo: reescreva a ação e use um id novo. Erro 20046 é a trava da conta: pare e espere
-  horas, sem insistir.
+- Erro 20114 / Community Guidelines é o filtro de conteúdo (também bloqueia letra/descrição de tirar roupa ou beijo na cama): reescreva a ação com roupa completa e use um id novo. Erro 20046 é a trava da conta: pare e espere horas, sem insistir.
 
 **Montagem e entrega**
 - 1080×1920, 30 fps, −14 LUFS, legenda palavra por palavra (a palavra falada em amarelo), cartela só com claims do site.

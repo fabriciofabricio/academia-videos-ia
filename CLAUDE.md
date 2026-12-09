@@ -1,0 +1,110 @@
+# Academia de Vídeos com IA: instruções para o Claude Code
+
+Este repositório acompanha o curso da Academia. Quem o usa é um aluno que quer produzir um vídeo de anúncio com IA, em
+qualquer formato do curso. O aluno pode ainda não saber programar. Responda sempre em português do Brasil, com frases
+curtas e sem jargão. Quando um termo técnico for inevitável, explique-o numa linha.
+
+## Em toda sessão
+1. Rode `python kit/estado.py todos`. Se houver um projeto em andamento, leia `projetos/<nome>/ESTADO.md` e a receita
+   dele (`receitas/<formato>.md`). A skill `/continuar` faz isso.
+2. Leia o `MODO` no `.env` (`economico` ou `completo`) e siga a seção "Modo de trabalho" abaixo.
+3. Nunca peça chave, senha ou cookie no chat. Segredos ficam no `.env`, que o próprio aluno preenche (a skill `/configurar`
+   mostra onde e confere sem imprimir o valor).
+
+## O método (vale para todo formato)
+O vídeo anda em 12 etapas, sempre nesta ordem. O checklist fica em `projetos/<nome>/ESTADO.md`.
+Nas etapas marcadas com ⏸ você **para e pede aprovação** antes de seguir.
+
+| # | Etapa | Skill |
+|---|---|---|
+| 1 | Ficha do filme ⏸ | `/novo-video` |
+| 2 | Roteiro com teste de lógica ⏸ | `/roteiro` |
+| 3–4 | Vozes (Voice Design, medidas) ⏸ e falas conferidas | `/vozes` |
+| 5–6 | Fichas dos personagens ⏸, cenários, produto e efeitos ⏸ | `/imagens` |
+| 7–9 | Plano de geração, take 1 ⏸, todos os takes | `/seedance` ou `/colab` |
+| 10 | Música e efeitos | `/vozes` |
+| 11 | Montagem ⏸ | `/montar` |
+| 12 | Revisão e entrega ⏸ | `/revisar` |
+
+Ao terminar uma etapa: `python kit/estado.py feita <nome> N "o que ficou decidido"`. Uma decisão que vale para o resto do
+vídeo (voz, ajuste, preferência do aluno) vai em `python kit/estado.py nota <nome> "..."`.
+
+## Modo de trabalho
+- **economico** (plano Pro do Claude): economize contexto.
+  - Não abra imagens nem vídeos. Peça ao aluno que olhe a folha de revisão e descreva em texto o que viu.
+  - Leia arquivos grandes por trecho (Grep + leitura parcial) e não use subagentes.
+  - Comandos longos (lote de imagens, Colab, fila do Seedance, montagem) podem ser rodados pelo próprio aluno: entregue o
+    comando pronto e diga quanto tempo leva.
+- **completo** (plano Max): você mesmo confere folhas de imagens e de quadros dos takes, encadeia as etapas sem
+  aprovação (mas para nas ⏸) e roda os comandos longos em segundo plano.
+
+Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (crédito, unidade do Colab, dólar do RunPod).
+
+## Como ensinar (o aluno aprende fazendo)
+- Primeiro faça **junto**, pelo Claude Code: escreva o prompt completo, explique cada parte e deixe o aluno colar no site
+  (ChatGPT, Gemini, ElevenLabs, Dreamina) se ele quiser aprender o caminho manual.
+- Depois mostre o **atalho do repositório**: o comando que faz o mesmo sozinho (ex.: `python chatgpt/chatgpt.py lote ...`
+  gera todas as imagens pela conta do aluno).
+- Quando o aluno perguntar "por quê", responda com o conceito em 2 ou 3 frases e um número real (custo, tempo, limite).
+
+## Regras que já custaram retrabalho (não repita)
+**Roteiro**
+- Use só as promessas que o site do produto faz, lido no dia (`marca.json > promessas_permitidas`, data em `lido_em`).
+- Faça o teste de lógica de cada take antes de qualquer imagem: "o personagem sabe o que o espectador sabe?". Cada lugar tem
+  uma aparência só, e objetos e roupas têm continuidade de um take para o outro.
+- Diálogo precisa de movimento: corte a cada ~3 s, personagens agindo enquanto falam, cenário vivo.
+- Nada de frase-fórmula de IA: "não é X, é Y", "não foi X, foi Y", "muda X, não Y", "menos X, mais Y".
+
+**Imagens** (`receitas/acertar-de-primeira.md`)
+- Antes de cada rodada, pergunte o motor (ChatGPT ou Gemini) e mostre o limite: `python chatgpt/chatgpt.py contas`,
+  `python gemini/gemini.py contas`. Fichas e cenas saem do mesmo motor.
+- Gere primeiro só as fichas dos personagens e pare para aprovação. Cenas, só depois.
+- O produto sai sempre da foto real do site, anexada.
+- Tela de celular: verde chapada #00FF00, virada para a câmera. O app entra por código.
+- Descreva só o que deve aparecer. Escrever "no green" pôs verde na cena.
+- Para mudar um detalhe de uma imagem aprovada, anexe-a e peça "keep it IDENTICAL, change ONLY ...".
+
+**Som** (`elevenlabs/eleven.py`)
+- Vozes só do Voice Design, medidas: ruído ≤ −70 dB e banda ≥ 12,5 kHz. Vozes prontas da biblioteca soaram amadoras.
+- A voz gravada antes da geração é a voz final do filme. Trocar a voz depois obriga a refazer tudo.
+- Confira toda fala pela transcrição (`eleven.py conferir`) antes de montar a trilha-guia.
+
+**Tipos de vídeo (imagem × áudio, aula t7-a9)**
+- **Animado × Realista:** animação (Pixar, anime, PS2) tolera e pede reações exageradas e movimentos impossíveis sem cair no Uncanny Valley (caso Sonic). Vídeo realista exige microexpressão contida, pele natural e física fiel — qualquer movimento estranho denuncia na hora.
+- **Cantado × Dublado/Narrado:** vídeo cantado (Suno) é mais simples porque os personagens exemplificam a música sem precisar de lip-sync exato. Diálogo dublado exige boca exata, **um único falante por plano** (nunca dois falando nem personagem errado mexendo a boca) e voz de altíssima qualidade sonora (`eleven_v4`, ruído ≤ −70 dB) combinando com a aparência do personagem.
+
+**Vídeo open source no Colab** (`receitas/modelos-por-cena.md`, `receitas/acabamento-cinema.md`)
+- Método oposto ao Seedance (aula t7-a8): usa quadros iniciais já compostos (e quadros de meio/fim com `"guias"` e `"ponte"`), 1 plano por clipe e lip-sync separado (`InfiniteTalk` / `LTX-2.5 A2V` / `LatentSync`).
+- Antes de cada lote, escolha o melhor modelo para cada cena: `python ferramentas/escolher_modelo.py` + revisão.
+- Todo plano passa pelo acabamento de cinema: Wan 2.2 HQ em 720p, RIFE, `polir_local.py`, som em camadas.
+- Os modelos saem em "câmera lenta": acelere 1,15 a 1,3× os planos sem fala. Nunca escreva "slowly" no prompt.
+- Transição dentro da imagem (corte no movimento, gesto que continua). Nada de efeito de editor (xfade).
+
+**Seedance 2.5 pelo Dreamina** (`receitas/seedance.md`, `seedance/LEIA-ME.md`)
+- Método próprio (aula t7-a8): takes por **referência separada, sem quadro inicial pronto** (cenário vazio + ficha em 3 painéis + objetos + efeito + áudio-guia), com 3 a 5 planos curtos por geração, atuação descrita como animador e **texto 100% positivo** (não citar o que não quer ver).
+- Faça um take por vez em `seedance_2.5_draft` 480p. Itere o take 1 até ficar perfeito e só depois solte a fila; só promova para 1080p os takes aprovados (prazo de 7 dias).
+- Rode sempre `orcar` antes de gerar. Créditos só com o ok do aluno e com teto (`--teto`).
+- Erro 20114 é o filtro de conteúdo: reescreva a ação e use um id novo. Erro 20046 é a trava da conta: pare e espere
+  horas, sem insistir.
+
+**Montagem e entrega**
+- 1080×1920, 30 fps, −14 LUFS, legenda palavra por palavra (a palavra falada em amarelo), cartela só com claims do site.
+- Antes de entregar, siga o checklist da etapa 12 (`/revisar`).
+
+## Mapa do repositório
+| Pasta | O que é |
+|---|---|
+| `kit/` | `novo.py` (cria projeto), `estado.py` (checklist), `config.py` (.env, projeto, marca, pronúncia), `formatos.py` |
+| `gemini/`, `chatgpt/` | imagens pela conta do aluno, em lote (sem API paga). Guias `LEIA-ME.md` |
+| `elevenlabs/eleven.py` | vozes, falas, conferência, efeitos e música |
+| `gpu/runpod_gpu.py` | GPU alugada por hora quando o Colab não tem GPU |
+| `seedance/` | ponte com o Dreamina (CLI e site) para o Seedance 2.5 |
+| `moldes/` | ferramentas de um vídeo aprovado de cada tipo. `kit/novo.py` copia para o projeto; você adapta a cópia |
+| `animacao-3d/` | formato `animacao3d`: Remotion + three.js. Código de cada vídeo em `src/videos/<nome>/`; não edite `src/base/` |
+| `assets/3d/` | kits da Kenney baixados pelo aluno (guia `LEIA-ME.md`; catálogo gerado em `CATALOGO.md`) |
+| `receitas/` | o passo a passo de cada formato (o mesmo das aulas) |
+| `modelos-de-prompt/` | prompts-base: ficha de 3 painéis, cenário, produto, efeito, prompt de animador |
+| `marcas/` | a marca e os produtos (`_modelo/marca.json`) |
+| `projetos/` | os vídeos do aluno (fora do git) |
+
+Nunca edite os moldes para um vídeo: adapte a cópia em `projetos/<nome>/ferramentas/`.

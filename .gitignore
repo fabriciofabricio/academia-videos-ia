@@ -1,0 +1,48 @@
+# Segredos: nunca no git
+.env
+*.env
+!.env.example
+contas.json
+cookies*.json
+
+# Os seus vídeos ficam só na sua máquina (cada projeto tem imagens, áudio e takes pesados)
+projetos/*
+!projetos/LEIA-ME.md
+
+# Marcas: só o modelo vai no git
+marcas/*
+!marcas/_modelo/
+
+# Baixados pelo doutor.py --instalar
+modelos/mediapipe/
+
+# Pastas que as ferramentas criam
+referencias/
+seedance/PARAR_GERACAO
+seedance/gastos.csv
+*.log
+
+# Animação 3D: pacotes, kits baixados e o código dos SEUS vídeos ficam só na sua máquina
+animacao-3d/node_modules/
+animacao-3d/src/videos/
+animacao-3d/public/assets/
+animacao-3d/public/videos/
+animacao-3d/out/
+assets/3d/*
+!assets/3d/LEIA-ME.md
+
+# Python e sistema
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Mídia solta fora dos projetos
+*.mp4
+!animacao-3d/exemplos/*.mp4
+*.mov
+*.wav
+*.mp3

@@ -14,7 +14,11 @@ Leia antes: `receitas/acertar-de-primeira.md` (seções 0 e 2) e os modelos em `
    `projetos/<nome>/lote-imagens.json` (formato em `gemini/LEIA-ME.md`) e rode:
    `python chatgpt/chatgpt.py lote projetos/<nome>/lote-imagens.json --so R1,R2` (ou `gemini/gemini.py lote ...`).
    **Pare e peça aprovação (⏸).**
-3. **Etapa 6.** Cenários vazios 9:16 (um por lugar), produto a partir da foto real (anexo
+3. **Etapa 6.** Cenários 9:16 (um por lugar): vazio só para lugar PRIVADO (quarto, banheiro, consultório). Lugar SOCIAL
+   (festa, bar, café, salão, loja, livraria, rua, sala de espera) é gerado vazio e depois EDITADO para `<LUGAR>_VIVO` (anexo =
+   o vazio, `FIM_LUGAR_VIVO` do `estilo_imagens.py`) com figurantes de área e ação fixas, deixando livres os lugares e
+   caminhos dos protagonistas (exemplo: `CENARIOS_VIVOS` em `moldes/seedance/exemplos/ia13/imagens_ia13.py`). Lugar
+   público vazio parece falso: o vídeo copia o vazio. Depois: produto a partir da foto real (anexo
    `marca/produtos/<id>/foto.png`, copiada da marca pelo `kit/novo.py`; sem ela, peça a foto ao aluno), referência de cada
    efeito. Faça a **auditoria take a take**: liste o que cada take exige do lugar (porta à vista, TV ligada, cor do sofá) e
    confira em cada imagem. Toda imagem em que o produto aparece leva a foto como anexo.

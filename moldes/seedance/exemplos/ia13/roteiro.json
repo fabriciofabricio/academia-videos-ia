@@ -1,0 +1,262 @@
+{
+ "titulo": "ia13 Faciality - A Cara de Todo Mundo",
+ "vozes": {
+  "clara": "cTaIcmpso0aEtoLMTttj",
+  "thais": "kvyXtcnZbb6EorVuCfI9",
+  "henrique": "N0wRTIzMWPal46LvkGtu",
+  "paloma": "H6Uk8MIFnJ7swLTkDIib",
+  "rebeca": "XnqfJ7aex3ey0sDP7m9y",
+  "kelly": "p5ISFNCasx9kcM7pf6eM",
+  "livia": "Hsn9sfUiaECBf6CrcZoJ",
+  "juninho": "fMXdfPVBVGMbcckxLcQd",
+  "rodrigo": "2LnRUxoa0dI0VAtkNWvP",
+  "fotografo": "bnfiP3rHm2t2Gt9b9jL3"
+ },
+ "falas": [
+  {
+   "id": "h01_01",
+   "papel": "paloma",
+   "texto": "[gossiping, amused, eyes on her phone] Gente, cortei a Clara da foto. Tava com uma cara de cansada que estragava o feed."
+  },
+  {
+   "id": "h01_02",
+   "papel": "thais",
+   "texto": "[amused, sweet and venomous] Fez bem, amiga. Eu vivo falando pro Henrique: namora uma mulher que se cuida."
+  },
+  {
+   "id": "h01_03",
+   "papel": "henrique",
+   "texto": "[smug, mocking] Eu pedi pra ela fazer um botox, encher a boca igual à tua. Ela acha caro."
+  },
+  {
+   "id": "h01_04",
+   "papel": "henrique",
+   "texto": "[low, cruel, smirking] Caro é eu acordar do lado daquela cara cansada todo dia."
+  },
+  {
+   "id": "h02_01",
+   "papel": "clara",
+   "texto": "[stunned, quiet, voice breaking] Henrique?"
+  },
+  {
+   "id": "h02_02",
+   "papel": "henrique",
+   "texto": "[annoyed, bored] Clara, não faz cena."
+  },
+  {
+   "id": "h02_03",
+   "papel": "thais",
+   "texto": "[fake pity, sweet] Amiga, já que você ouviu: a gente tá junto faz três meses."
+  },
+  {
+   "id": "h03_01",
+   "papel": "thais",
+   "texto": "[smiling, cruel, proud] E daqui a quatro semanas é o nosso noivado. Aqui mesmo."
+  },
+  {
+   "id": "h03_02",
+   "papel": "thais",
+   "texto": "[mock sweet, condescending] Vem, tá? Eu faço questão de te colocar na foto."
+  },
+  {
+   "id": "t05_01",
+   "papel": "clara",
+   "texto": "[whispering, puzzled] Elas são irmãs?"
+  },
+  {
+   "id": "t05_02",
+   "papel": "livia",
+   "texto": "[whispering, dry, amused] Não. Mesma doutora."
+  },
+  {
+   "id": "t05_03",
+   "papel": "kelly",
+   "texto": "[bright, professional, calling out] Clara? Pode entrar."
+  },
+  {
+   "id": "t06_01",
+   "papel": "kelly",
+   "texto": "[selling, upbeat, reading from the tablet] Botox na testa, preenchimento na boca, no malar e na mandíbula, e a bichectomia."
+  },
+  {
+   "id": "t06_02",
+   "papel": "kelly",
+   "texto": "[upbeat, smiling] Fica quatorze mil e oitocentos, em doze vezes."
+  },
+  {
+   "id": "t06_03",
+   "papel": "clara",
+   "texto": "[hesitant, unsure] E fica natural?"
+  },
+  {
+   "id": "t06_04",
+   "papel": "kelly",
+   "texto": "[proud, showing off] Natural assim, ó. Minha paciente. Vai noivar mês que vem."
+  },
+  {
+   "id": "t06_05",
+   "papel": "clara",
+   "texto": "[stunned, almost whispering] É a Thaís."
+  },
+  {
+   "id": "t06_06",
+   "papel": "clara",
+   "texto": "[firm, standing up] Eu vou pensar."
+  },
+  {
+   "id": "t07_01",
+   "papel": "livia",
+   "texto": "[warm, amused] Minha irmã tá lá dentro. Você saiu mais rápido que eu na primeira vez."
+  },
+  {
+   "id": "t07_02",
+   "papel": "clara",
+   "texto": "[bitter, hurt] Ela queria me deixar com a cara da mulher que roubou o meu namorado."
+  },
+  {
+   "id": "t07_03",
+   "papel": "livia",
+   "texto": "[calm, knowing] Ela deixa todo mundo com a mesma cara. Usa a mesma régua pra todas."
+  },
+  {
+   "id": "t08_01",
+   "papel": "livia",
+   "texto": "[confessional, wry] Eu já fui uma delas. Paguei onze mil pra pôr e mais três pra tirar."
+  },
+  {
+   "id": "t08_02",
+   "papel": "livia",
+   "texto": "[dry, matter-of-fact] E botox é assinatura: de quatro em quatro meses, pro resto da vida."
+  },
+  {
+   "id": "t08_03",
+   "papel": "clara",
+   "texto": "[curious, admiring] E como você tá assim agora?"
+  },
+  {
+   "id": "t08_04",
+   "papel": "livia",
+   "texto": "[smiling, confiding] Eu fiz a Faciality."
+  },
+  {
+   "id": "t09_01",
+   "papel": "livia",
+   "texto": "[explaining, warm] Você manda seis fotos pelo celular, e especialistas reais analisam mais de cento e sessenta marcadores do teu rosto."
+  },
+  {
+   "id": "t09_02",
+   "papel": "livia",
+   "texto": "[warm, confident] Eles te dizem o corte que abre o teu rosto, a sobrancelha certa pros teus olhos, a pele e a postura. Sem agulha."
+  },
+  {
+   "id": "t09_03",
+   "papel": "clara",
+   "texto": "[worried] O noivado é daqui a quatro semanas."
+  },
+  {
+   "id": "t09_04",
+   "papel": "livia",
+   "texto": "[encouraging, smiling] Eu mudei em um mês. Começa hoje."
+  },
+  {
+   "id": "v02_01",
+   "papel": "juninho",
+   "texto": "[impressed, flamboyant] Quem te passou esse corte, menina? Ficou a tua cara."
+  },
+  {
+   "id": "v02_02",
+   "papel": "clara",
+   "texto": "[smiling, proud] Foi a minha cara que pediu."
+  },
+  {
+   "id": "v04_01",
+   "papel": "rodrigo",
+   "texto": "[charming, a little embarrassed] Pode levar. Eu só ia fingir que leio, pra ter assunto com você."
+  },
+  {
+   "id": "v04_02",
+   "papel": "clara",
+   "texto": "[amused, playful] E funciona?"
+  },
+  {
+   "id": "v04_03",
+   "papel": "rodrigo",
+   "texto": "[smiling] Me diz você. Rodrigo."
+  },
+  {
+   "id": "v04_04",
+   "papel": "clara",
+   "texto": "[confident, playful] Clara. Sábado você tá livre? Eu tenho um noivado pra ir."
+  },
+  {
+   "id": "v04_05",
+   "papel": "rodrigo",
+   "texto": "[happy, warm] Agora eu tô."
+  },
+  {
+   "id": "c01_01",
+   "papel": "paloma",
+   "texto": "[stunned, nudging her friend] Gente, a Clara veio."
+  },
+  {
+   "id": "c01_02",
+   "papel": "rebeca",
+   "texto": "[jaw dropped, envious] Com quem? Eu quero um."
+  },
+  {
+   "id": "c02_01",
+   "papel": "fotografo",
+   "texto": "[energetic, pointing] Você de verde! Vem pro meio, vem!"
+  },
+  {
+   "id": "c02_02",
+   "papel": "henrique",
+   "texto": "[awkward, low] Clara, você tá diferente."
+  },
+  {
+   "id": "c02_03",
+   "papel": "clara",
+   "texto": "[calm, smiling] Descansada, Henrique."
+  },
+  {
+   "id": "c03_01",
+   "papel": "kelly",
+   "texto": "[eager, intrigued] Menina, quem fez o teu rosto? Me passa o contato."
+  },
+  {
+   "id": "c03_02",
+   "papel": "clara",
+   "texto": "[smiling, relaxed] Ninguém. Eu fiz a Faciality."
+  },
+  {
+   "id": "c03_03",
+   "papel": "paloma",
+   "texto": "[typing on her phone, excited] Fala de novo, que eu vou baixar agora."
+  },
+  {
+   "id": "cta_01",
+   "papel": "clara",
+   "texto": "[intimate, sincere, narrating] Eu não sei onde você tá hoje. Se te tiraram da foto, se você já salvou o contato de uma clínica, se olha no espelho e acha que o problema é o teu rosto. Mas se você quer se olhar e gostar do que vê, deixa eu te contar o que eu fiz."
+  },
+  {
+   "id": "cta_02",
+   "papel": "clara",
+   "texto": "[narrating, a little wry] Um mês atrás, eu quase paguei quatorze mil pra ficar com a cara da mulher que roubou o meu namorado. Hoje, me chamam pro meio da foto."
+  },
+  {
+   "id": "cta_03",
+   "papel": "clara",
+   "texto": "[narrating, clear and warm] Eu fiz a análise da Faciality. Seis fotos pelo celular, e especialistas reais avaliaram mais de cento e sessenta marcadores do meu rosto e montaram o meu plano: corte, sobrancelha, pele e postura. Sem agulha e sem cirurgia."
+  },
+  {
+   "id": "cta_04",
+   "papel": "clara",
+   "texto": "[narrating, direct, a little urgent] Hoje ela tá de duzentos e dezessete por noventa e sete reais, pagamento único e sete dias de garantia. Se o link ainda tá aqui embaixo, pega agora."
+  },
+  {
+   "id": "cta_05",
+   "papel": "clara",
+   "texto": "[soft, confident] Antes de mudar o teu rosto, conhece ele."
+  }
+ ]
+}

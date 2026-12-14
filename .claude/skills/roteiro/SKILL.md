@@ -6,6 +6,10 @@ description: Escreve o roteiro do vídeo com falas curtas, lista de takes e o te
 # /roteiro
 
 Leia: `projetos/<nome>/projeto.json` (ficha), `marca.json` (promessas) e a seção de roteiro da receita do formato.
+Formato Seedance (novela/anúncio-história): leia também `receitas/seedance-copy.md` (protocolo de copy e direção, com os erros
+de copy que já custaram retrabalho), `receitas/seedance-roteiros-base.md` (a estrutura das novelas que mais convertem),
+`receitas/seedance-hook.md` (hook de conflito em grupo) e `receitas/seedance.md` §7c (CTA em narração). Exemplo de roteiro
+pronto: `moldes/seedance/exemplos/ia13/ROTEIRO.md`.
 
 1. Estrutura do anúncio-história: gancho nos primeiros 2 s, problema, virada com o produto, prova, chamada. Duração pela
    ficha: palavras ÷ ~150 a 180 por minuto.

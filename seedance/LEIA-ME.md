@@ -45,4 +45,5 @@ O método (roteiro, imagens, prompt de animador, montagem) está em `receitas/se
 
 ## Detalhes
 `receitas/seedance-cli-e-contas.md` (CLI, custos por modelo, travas e lições de operação) e
-`receitas/seedance-estilo-camera.md` (Style, Camera motion e Palette do site).
+`receitas/seedance-estilo-camera.md` (Style, Camera motion e Palette do site). Gerar clicando no seu Chrome normal (conta com
+Ilimitado): `seedance/gerar_uia.py` e `seedance/fila_uia.py`; versão nova de take sem apagar a antiga: `seedance/nova_versao.py`.

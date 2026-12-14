@@ -17,6 +17,7 @@ faster-whisper            # transcrição local (alinhar legenda)
 demucs                    # separa a voz do fundo do take (montagem do Seedance)
 yt-dlp                    # baixar referência
 gdown                     # baixar do Google Drive
+pywinauto; sys_platform == "win32"   # Seedance: gerar clicando no seu Chrome normal (seedance/gerar_uia.py)
 
 # Colab pela linha de comando (opcional: o Colab também roda à mão no navegador)
 # python -m pip install google-colab-cli

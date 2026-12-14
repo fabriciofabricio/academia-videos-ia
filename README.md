@@ -6,6 +6,13 @@ que faz a mesma coisa sozinho, pela sua conta (**ChatGPT**, **Gemini**, **Eleven
 - **Para instalar do zero:** [COMECE-AQUI.md](COMECE-AQUI.md)
 - **Como integrar todas as contas e ferramentas:** [INTEGRACOES.md](INTEGRACOES.md)
 - **Seedance 2.5 × Open Source no Colab (o que funciona em cada um):** [receitas/seedance.md](receitas/seedance.md) · [receitas/modelos-por-cena.md](receitas/modelos-por-cena.md)
+- **Novela/anúncio cinematográfico no Seedance 2.5, do roteiro ao take** (o caminho que dá o resultado dos vídeos de exemplo):
+  1. copy e estrutura: [receitas/seedance-copy.md](receitas/seedance-copy.md) · [receitas/seedance-roteiros-base.md](receitas/seedance-roteiros-base.md)
+  2. hook de conflito: [receitas/seedance-hook.md](receitas/seedance-hook.md)
+  3. direção de câmera e planta do lugar: [receitas/seedance-direcao.md](receitas/seedance-direcao.md)
+  4. todo erro que já obrigou a regerar, com o conserto: [receitas/seedance-erros.md](receitas/seedance-erros.md)
+  5. método completo e montagem: [receitas/seedance.md](receitas/seedance.md) · operação: [receitas/seedance-cli-e-contas.md](receitas/seedance-cli-e-contas.md)
+  6. exemplo real completo (roteiro, imagens, prompts, montagem, CTA): [moldes/seedance/exemplos/](moldes/seedance/exemplos/LEIA-ME.md)
 
 ## Como se usa
 Abra o Claude Code na pasta (`claude`) e use as skills:

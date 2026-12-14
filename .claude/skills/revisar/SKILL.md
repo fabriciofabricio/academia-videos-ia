@@ -10,6 +10,9 @@ description: Faz o checklist de entrega e conduz a rodada de notas do vídeo. Us
 - [ ] Legenda bate com a fala e não cobre rosto nem produto.
 - [ ] Cartela e falas só com promessas do site, lido há menos de 14 dias.
 - [ ] Nenhum take com defeito à vista: mão a mais, rosto trocado, objeto sumindo, boca mexendo em quem não fala.
+- [ ] Lugar social com gente viva no fundo (festa, bar, café, salão, rua); posições dos personagens iguais de um plano
+      para o outro; ninguém olha para a lente.
+- [ ] Cada defeito achado e corrigido virou linha nova em `receitas/seedance-erros.md` (o que, por quê, conserto, regra).
 - [ ] Sem selo "AI" no canto, sem tela preta ou silêncio sobrando no fim.
 - [ ] O arquivo final tem o nome `NOME_vN.mp4` e uma linha no `ESTADO.md` com o que mudou.
 

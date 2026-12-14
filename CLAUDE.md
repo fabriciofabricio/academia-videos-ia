@@ -48,7 +48,9 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 - Quando o aluno perguntar "por quê", responda com o conceito em 2 ou 3 frases e um número real (custo, tempo, limite).
 
 ## Regras que já custaram retrabalho (não repita)
-**Roteiro**
+**Roteiro** (Seedance: leia antes `receitas/seedance-copy.md` e `receitas/seedance-roteiros-base.md`)
+- Siga o protocolo de copy das novelas-base: hook nos 2 primeiros segundos (flagra, humilhação, segredo), virada, prova
+  mostrada (não contada) e CTA em narração do protagonista sobre a vida nova (`receitas/seedance.md` §7c).
 - Use só as promessas que o site do produto faz, lido no dia (`marca.json > promessas_permitidas`, data em `lido_em`).
 - Faça o teste de lógica de cada take antes de qualquer imagem: "o personagem sabe o que o espectador sabe?". Cada lugar tem
   uma aparência só, e objetos e roupas têm continuidade de um take para o outro.
@@ -81,7 +83,21 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 - Transição dentro da imagem (corte no movimento, gesto que continua). Nada de efeito de editor (xfade).
 
 **Seedance 2.5 pelo Dreamina** (`receitas/seedance.md`, `modelos-de-prompt/take-seedance.md`, `seedance/LEIA-ME.md`)
-- Método próprio (aula t7-a8): takes por **referência separada, sem quadro inicial pronto** (cenário vazio + ficha em 3 painéis + objetos + efeito + áudio-guia), com 3 a 5 planos curtos por geração, atuação descrita como animador e **texto 100% positivo** (proibido escrever `"never slow motion"`, `"never at the camera lens"`, `"eyes WIDE OPEN"`, `"no subtitles"`, `"no green"` ou `"Soundtrack:"` em diálogo — use `"Production Audio:"` para áudio seco sem música inventada, e `"brisk true-to-life 24 fps speed"`).
+- **Antes de escrever qualquer prompt de take**, leia `receitas/seedance-direcao.md` (planta do lugar e câmera) e
+  `receitas/seedance-erros.md` (todo erro que já obrigou a regerar, com o conserto). Hook ou conflito em grupo num lugar só:
+  `receitas/seedance-hook.md` + `moldes/seedance/blocos_hook.py`. Exemplo completo de direção: `moldes/seedance/exemplos/ia13/`.
+- **Direção em todo take:** "SET MAP" com cada pessoa no seu lugar (também fora de quadro), a área de cada figurante de
+  trabalho e o fundo de cada direção da câmera; em todo plano `CAMERA:` (de onde filma, lente, para onde aponta),
+  `IN FRAME:` (cada camada) e `ACTION:`. Lados sempre como lado da TELA. Rode `projetos/<nome>/ferramentas/auditar_prompts.py`
+  e só mande ao canvas sem achado grave.
+- **Lugar social nunca vazio** (festa, bar, café, salão, loja, rua, sala de espera): cenário de referência POVOADO
+  (`<LUGAR>_VIVO`, edição do vazio com `FIM_LUGAR_VIVO`) e bloco "BACKGROUND LIFE" no prompt, cada grupo de figurantes com
+  área e ação fixas, caminhos dos protagonistas livres, e o fundo reagindo nas cenas de escândalo. Vazio só lugar privado.
+- **Toque no corpo dá 20105** (moderação, chega no fim da geração e não cobra), mesmo leve: casal sentado = braço no encosto
+  do sofá, nunca mão em joelho ou coxa. Nó barrado nunca é reaproveitado: id novo.
+- A cada falha de take: procure o caso em `receitas/seedance-erros.md`, conserte o mínimo, rode o auditor e acrescente o
+  caso novo à tabela.
+- Método próprio (aula t7-a8): takes por **referência separada, sem quadro inicial pronto** (cenário de referência (vazio se privado, povoado se social) + ficha em 3 painéis + objetos + efeito + áudio-guia), com 3 a 5 planos curtos por geração, atuação descrita como animador e **texto 100% positivo** (proibido escrever `"never slow motion"`, `"never at the camera lens"`, `"eyes WIDE OPEN"`, `"no subtitles"`, `"no green"` ou `"Soundtrack:"` em diálogo — use `"Production Audio:"` para áudio seco sem música inventada, e `"brisk true-to-life 24 fps speed"`).
 - **Ritmo vivo no Plano 1 e cantado:** Plano 1 já começa com gesto físico contínuo + objetos vivos do cenário (nunca pose parada); em formato cantado (Suno), passe `Beat 1 (a–b s)...` com os segundos exatos das frases no prompt (sem colar versos sensíveis na cama) e ancore closes por OTS para ninguém flutuar no nada.
 - **Fotorrealista:** pele negra/morena sem `"luminous"` (`natural unretouched matte-satin skin, zero glossy shine`), zero `"reflection in glass"`, piscina vazia com `"still mirror-like water"`, copo/celular na mão externa sem tampar o corpo, diversidade entre fichas do mesmo sexo e `28mm` + `"generous headroom"` para abaixar no chão.
 - Faça um take por vez em `seedance_2.5_draft` 480p. Itere o take 1 até ficar perfeito e só depois solte a fila; nunca apague takes já gerados no canvas (arquive); só promova para 1080p os takes aprovados (prazo de 7 dias).
@@ -89,6 +105,9 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 - Erro 20114 / Community Guidelines é o filtro de conteúdo (também bloqueia letra/descrição de tirar roupa ou beijo na cama): reescreva a ação com roupa completa e use um id novo. Erro 20046 é a trava da conta: pare e espere horas, sem insistir.
 
 **Montagem e entrega**
+- Seedance: o take recria a voz da guia e às vezes atrasa uma fala (até +4 s). Use o áudio do PRÓPRIO take, corte o ar morto
+  pelos trechos (`partes`, com velocidade `[a, b, 0.55]` para plano de celular curto demais para ler) e faça a legenda pela
+  transcrição do take. Revise pela folha dos cortes REAIS (`folha_real.py`), não pelos tempos previstos.
 - 1080×1920, 30 fps, −14 LUFS, legenda palavra por palavra (a palavra falada em amarelo), cartela só com claims do site.
 - Antes de entregar, siga o checklist da etapa 12 (`/revisar`).
 

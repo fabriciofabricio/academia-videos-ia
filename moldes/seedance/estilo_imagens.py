@@ -30,6 +30,16 @@ FIM_RET = ("CHARACTER DESIGN PORTRAIT: chest-up, face LARGE, three-quarter view 
 FIM_LUGAR = ("ENVIRONMENT REFERENCE: completely EMPTY of people, no characters, no hands. No text, no letters, no readable "
              "signs, no logos, no watermark. Vertical 9:16, eye-level camera, the whole space readable.")
 
+# Lugar SOCIAL nunca vazio (festa, bar, café, salão, loja, rua, sala de espera; receitas/seedance-erros.md 16ai): gere o vazio
+# com FIM_LUGAR e depois EDITE para <LUGAR>_VIVO (anexo = o vazio) com FIM_LUGAR_VIVO + a lista de figurantes do lugar (grupo,
+# área, ação), deixando livres os lugares e caminhos dos protagonistas. O prompt do take leva o bloco "BACKGROUND LIFE".
+# Exemplo completo: moldes/seedance/exemplos/ia13/imagens_ia13.py (CENARIOS_VIVOS) e takes_ia13.py (FIGURANTES).
+# FIM_LUGAR vazio fica só para lugar PRIVADO (quarto, banheiro, consultório).
+FIM_LUGAR_VIVO = ("ENVIRONMENT REFERENCE: keep this EXACT same place, camera and light; ADD ONLY the everyday people of the place in "
+                  "the background and at the sides, each busy with an action of their own, none looking at the camera, softly out "
+                  "of focus; the hero spots and the paths of the main characters stay EMPTY and free. No text, no letters, no "
+                  "readable signs, no logos, no watermark. Vertical 9:16.")
+
 PERSONAGENS = {
     "LUC": ("LUCAS, 28, white Brazilian office analyst, shy, kind and anxious. SHAPE DESIGN: a tall skinny noodle-like "
             "RECTANGLE body with slightly slumped narrow shoulders, long thin neck and long arms, an OVAL head a bit too "

@@ -5,11 +5,15 @@ description: Monta o vídeo: takes ou clipes, voz, fundo, música, legenda palav
 
 # /montar
 
-1. Use o `montar.py` do projeto (cópia do molde). Seedance: `python projetos/<nome>/ferramentas/montar.py --parcial` para a
-   prévia e sem `--parcial` para a versão completa. Colab: o comando da receita do formato.
+1. Use o `montar.py` do projeto (cópia do molde). Seedance: `python projetos/<nome>/ferramentas/montar.py --audio-orig --parcial`
+   para a prévia e sem `--parcial` para a versão completa. `--audio-orig` (padrão desde 12/12) usa o áudio do PRÓPRIO take:
+   a troca pela gravação do ElevenLabs + Demucs soou comprimida e foi reprovada. Colab: o comando da receita do formato.
 2. O que a montagem faz e por quê (explique quando o aluno perguntar):
-   - a voz do ElevenLabs entra deslocada sobre a boca do take (o Seedance refaz a voz; a original tem qualidade de estúdio);
-   - fundo do take sem a voz (Demucs) + ambiente do lugar;
+   - a voz é a do próprio take: o Seedance recria a voz da guia na boca, mas às vezes atrasa uma fala (até +4 s). Meça com a
+     transcrição do take (`moldes/seedance/exemplos/ia13/conferir_audio.py` ou `seedance/conferir_take.py`), corte o ar morto
+     e faça a legenda pelos tempos reais da transcrição;
+   - revise pelos cortes REAIS do take (`projetos/<nome>/ferramentas/folha_real.py <id>`), não pelos tempos previstos;
+   - plano de celular curto demais para ler a tela: desacelere só aquele trecho (0,55×) em vez de gerar de novo;
    - música por ato, baixa, abaixando sob a fala;
    - correções de roteiro na própria montagem: cortar o meio de um take, fala fora de quadro, segurar o último quadro;
    - legenda palavra por palavra (a palavra falada em amarelo), cartela só com claims do site, −14 LUFS.

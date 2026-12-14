@@ -542,6 +542,24 @@ anterior, com a porta fechada (`takes/_v4/`), que o usuário aceita. A campainha
 - **Para refazer um take:** `seedance/arquivar_takes.py` arquiva o mp4 e a conferência e tira o nó do estado, para o
   `preparar` criar nó novo. O recorte da ponte se refaz sozinho quando o take de origem é mais novo (`dreamina.py midia`).
 
+### Gerar clicando no seu Chrome normal (`seedance/gerar_uia.py` + `seedance/fila_uia.py`)
+Quando o site recusa a geração vinda de um Chrome aberto para automação (erro **20046** logo no clique), gere pelo **seu Chrome
+de todo dia**, com o canvas do projeto aberto numa janela: o `gerar_uia.py` acha o nó pela acessibilidade do Windows, confere o
+painel (720P, preço, saldo) e clica Generate como uma pessoa. A `fila_uia.py` lê a lista de ids de um arquivo a cada volta
+(dá para pôr refações no meio sem parar) e baixa cada take pronto:
+```
+python seedance/fila_uia.py projetos/<nome>/seedance/takes.json projetos/<nome>/seedance/fila.txt
+```
+- Ela **espera** janela sempre-por-cima (picture-in-picture do YouTube) sair de cima do canvas, não fica puxando o foco
+  enquanto você usa o PC, acerta o zoom do canvas e rola procurando o nó (o canvas só mostra à acessibilidade os nós perto da
+  tela; com zoom de 12% nenhum).
+- **Uma geração por vez por conta.** Se você (ou alguém) clicar Generate em outro nó durante a fila, a geração da fila pode
+  terminar como **"canceled"** sem código de erro: refaça o take com id novo.
+- **20105** chega só no fim (~55 min) e não cobra: é moderação, quase sempre toque no corpo (mão no joelho, coxa). Casal
+  sentado: braço no encosto do sofá. Nó barrado nunca é reaproveitado: id novo.
+- Take gerado nunca é apagado: versão nova = nó novo (`seedance/nova_versao.py <takes.json> antigo=novo`); os aprovados
+  baixam com `seedance/baixar_aprovados.py`.
+
 ### Operação: contas, limites e travas
 
 - **Sempre comece no `seedance_2.5_draft` (480p):** o rascunho custa uma fração do 1080p e valida composição, atuação e fala. Só promova (`promote`) ou gere o final quando o take estiver 100% aprovado (prazo de promoção: 7 dias).
@@ -676,7 +694,11 @@ Faça localmente com ffmpeg. O vídeo de referência usa o CapCut.
 **Antes de gastar**
 - [ ] Ficha do filme e leitura aprovadas; DNA de estilo idêntico em todos os blocos.
 - [ ] Personagens com folha de 3 painéis (rosto uma vez só), aprovados pelo usuário; um elemento por personagem e por roupa.
-- [ ] Cenários na proporção do vídeo, sem pessoas, "um lugar = uma aparência".
+- [ ] Cenários na proporção do vídeo, "um lugar = uma aparência". Lugar PRIVADO (quarto, banheiro, consultório) sem pessoas;
+      lugar SOCIAL (festa, bar, terraço, café, salão, loja, livraria, rua, sala de espera) POVOADO: edite o cenário vazio para
+      `<LUGAR>_VIVO` com figurantes de área e ação fixas e ponha o bloco "BACKGROUND LIFE" no prompt *(ia13 h01: terraço de
+      festa só com os 4 no sofá; `receitas/seedance-erros.md` 16ai)*.
+- [ ] Direção conferida (`receitas/seedance-direcao.md` §7) e `auditar_prompts.py` rodado sem achado grave.
 - [ ] Lista de planos conferida; blocos de no máximo 30 s; duração = último plano + 1 s (lista 5).
 - [ ] Ordem das referências conferida em `generation.references[]`.
 - [ ] Prompt sem "slowly" e sem "starts exactly on the frame"; ações físicas; câmera com intenção.

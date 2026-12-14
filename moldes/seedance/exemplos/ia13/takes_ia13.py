@@ -886,11 +886,17 @@ VERSAO = {"h01": "h01c", "h02": "h02b", "h03": "h03b", "t06": "t06b"}
 # os convidados da festa (FIGURANTES), pedido do usuário; t06: cancelado pela geração manual do h01 -> t06b
 
 
+# cena = linha horizontal do board (seedance/board.py)
+CENA = {"h01": "HOOK festa", "h02": "HOOK festa", "h03": "HOOK festa", "t04": "CASA", "t05": "CLINICA", "t06": "CLINICA",
+        "t07": "CAFE", "t08": "CAFE", "t09": "CAFE", "v01": "SEMANAS", "v02": "SEMANAS", "v03": "SEMANAS", "v04": "SEMANAS",
+        "c01": "NOIVADO", "c02": "NOIVADO", "c03": "NOIVADO", "r01": "CTA", "r02": "CTA"}
+
+
 def main():
     seqs, filme = [], []
     for t in TAKES:
         planos, fp, dur = construir(t)
-        seqs.append({"id": VERSAO.get(t["id"], t["id"]), "titulo": t["titulo"], "duracao": dur, "elementos": t["elementos"], "imagens": t["imagens"],
+        seqs.append({"id": VERSAO.get(t["id"], t["id"]), "cena": CENA.get(t["id"], ""), "titulo": t["titulo"], "duracao": dur, "elementos": t["elementos"], "imagens": t["imagens"],
                      "audio": f"../audio/guia/{t['id']}.wav", "prompt": prompt(t, planos, fp)})
         filme.append({"id": t["id"], "no": VERSAO.get(t["id"], t["id"]), "luz": t["luz"], "duracao": dur,
                       "planos": [{k: p[k] for k in ("n", "ini", "fim", "fala", "fala_ini", "som")} for p in planos]})

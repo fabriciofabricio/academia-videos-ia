@@ -27,6 +27,9 @@ ia11 em `projetos/<nome>/ferramentas/`: adapte os blocos marcados no `moldes/see
 6. **Revisão de cada take:** `python projetos/<nome>/ferramentas/folha_real.py <id>` (planos reais) + conferência da fala.
    Defeito → procure o caso em `receitas/seedance-erros.md`, conserte o mínimo, id novo (`seedance/nova_versao.py
    <takes.json> antigo=novo`, o take antigo nunca é apagado), auditor, e registre o caso novo na tabela.
+   Board do canvas: o `preparar` deixa no padrão (fichas principais à esquerda, uma cena por linha via campo `"cena"`,
+   figurantes à direita, versões antigas embaixo); confira com `seedance/dreamina.py organizar <takes.json> --ver`
+   (receitas/seedance.md §5b).
 
 Para ensinar o caminho manual: mostre o prompt de um take inteiro e como subir as referências no canvas do Dreamina à mão.
 Depois mostre que o `preparar` + `fila` fazem o mesmo para todos os takes, conferindo cada um.

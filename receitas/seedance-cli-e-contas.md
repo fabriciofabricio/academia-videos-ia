@@ -559,6 +559,9 @@ python seedance/fila_uia.py projetos/<nome>/seedance/takes.json projetos/<nome>/
   sentado: braço no encosto do sofá. Nó barrado nunca é reaproveitado: id novo.
 - Take gerado nunca é apagado: versão nova = nó novo (`seedance/nova_versao.py <takes.json> antigo=novo`); os aprovados
   baixam com `seedance/baixar_aprovados.py`.
+- **Board organizado:** fichas principais à esquerda, uma cena por linha horizontal, figurantes à direita, takes
+  regerados guardados embaixo e nunca apagados (`seedance/board.py`; o `preparar` organiza sozinho; à mão
+  `seedance/dreamina.py organizar <takes.json> [--ver]`). Detalhes em `receitas/seedance.md` §5b.
 
 ### Operação: contas, limites e travas
 

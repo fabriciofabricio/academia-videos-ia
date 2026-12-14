@@ -87,8 +87,9 @@ LIPSYNC = ("Lip-sync each line strictly on its assigned speaker from the very fi
 FIM = "After the last shot holds, keep subtle natural breathing and gentle ambient life until the very end."
 
 
-def take(tid, titulo, dur, els, imgs, falas, regra, planos, extra="", cantado_beats=None):
-    """falas: [(ini, fim, QUEM, texto, nota)]; planos: [(ini, fim, texto)]; cantado_beats: [(ini, fim)] opcional."""
+def take(tid, titulo, dur, els, imgs, falas, regra, planos, extra="", cantado_beats=None, cena=""):
+    """falas: [(ini, fim, QUEM, texto, nota)]; planos: [(ini, fim, texto)]; cantado_beats: [(ini, fim)] opcional.
+    cena: a linha do board do Dreamina (seedance/board.py), ex. "HOOK banheiro"; vazio = 1ª letra do id."""
     chave = " ".join(f"{{EL:{e}}} = {NOMES[e]}." for e in els) + " " + " ".join(
         f"{{IMG:{i}}} = {DESC_IMG[i]}." for i in imgs)
     if cantado_beats:
@@ -107,7 +108,7 @@ def take(tid, titulo, dur, els, imgs, falas, regra, planos, extra="", cantado_be
     corpo = [f"[{a:.1f}-{b:.1f}s] Shot {k + 1}: {t}" for k, (a, b, t) in enumerate(planos)]
     prompt = ["REFERENCE KEY: " + chave.strip(), som] + ([regra] if regra else []) + ([extra] if extra else []) + [
         f"A scene in {n} shots with clean hard cuts:" if n > 1 else "One single continuous shot:"] + corpo + [FIM]
-    return {"id": tid, "titulo": titulo, "duracao": dur, "elementos": els, "imagens": imgs,
+    return {"id": tid, **({"cena": cena} if cena else {}), "titulo": titulo, "duracao": dur, "elementos": els, "imagens": imgs,
             "audio": f"../audio/guia/t{tid[1:3]}.wav", "prompt": prompt, "_planos": n}
 
 

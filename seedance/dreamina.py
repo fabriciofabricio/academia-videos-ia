@@ -5,7 +5,11 @@ Uso típico (ver seedance/LEIA-ME.md):
     python seedance/dreamina.py orcar     cr01/seedance/sequencias.json [--ids S4]  # cotação (grátis)
     python seedance/dreamina.py gerar     cr01/seedance/sequencias.json --ids S4 --teto 2100   # GASTA (só com ok do usuário)
     python seedance/dreamina.py baixar    cr01/seedance/sequencias.json --ids S4
+    python seedance/dreamina.py organizar cr01/seedance/sequencias.json [--ver]  # board no padrão (ver board.py)
     python seedance/dreamina.py saldo
+
+Board: todo preparar termina organizando o canvas no padrão (seedance/board.py): fichas principais à esquerda,
+cada cena numa linha horizontal, figurantes à direita, takes regerados guardados embaixo (nunca apagados).
 
 Conta: chave "perfil" no json do plano (ex. "principal") ou variável DREAMINA_PROFILE; sem nada = perfil default.
 Estado (IDs de upload, elementos, nós, submits) fica em <pasta do json>/estado.json.
@@ -255,6 +259,9 @@ def preparar(plano_path: Path, ids=None, modelo=None):
         est.d["nos"][chave] = {**no, "nodeId": nid, "modelo": m, "duracao": seq["duracao"], "resolucao": res}
         est.salvar()
         print(f"  {chave}: nó {nid} salvo ({seq['duracao']} s, {res})")
+    if not os.environ.get("DREAMINA_SEM_ORGANIZAR"):
+        import board
+        board.organizar(sys.modules[__name__], plano_path)
 
 
 def chaves(est: Estado, ids, modelo):
@@ -422,6 +429,9 @@ def main():
         gerar(plano_path, ids, modelo, int(teto))
     elif cmd == "esperar":
         esperar(plano_path, ids, modelo)
+    elif cmd == "organizar":
+        import board
+        board.organizar(sys.modules[__name__], plano_path, ver="--ver" in a)
     elif cmd == "baixar":
         baixar(plano_path, ids, modelo)
     else:

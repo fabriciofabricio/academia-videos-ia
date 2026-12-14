@@ -111,6 +111,26 @@ python projetos/<nome>/ferramentas/fila.py u05c u06c ...          # gerar_web (m
   Isso não é defeito: a montagem corrige.
 - Cortes de plano do take: `ffmpeg -i take.mp4 -vf "select='gt(scene,0.3)',showinfo" -f null -`.
 
+## 5b. Board do Dreamina organizado (vale para TODO projeto)
+O canvas é a sua mesa de trabalho: você precisa bater o olho e achar cada ficha e cada take. Layout fixo
+(`seedance/board.py`; o `dreamina.py preparar` já termina organizando; à mão: `python seedance/dreamina.py organizar
+<takes.json> [--ver]`, o `--ver` só mostra o que mudaria):
+
+| Área | O que fica | Onde |
+|---|---|---|
+| ESQUERDA | fichas (elementos) dos personagens importantes da história, todas as roupas de um personagem juntas | 2 colunas, x = 0 e 528, de 480 em 480 para baixo |
+| MEIO | takes ATIVOS, **uma cena por linha horizontal**, na ordem do filme | x = 1120 + 480·n (até 14 por linha), linhas de 720 em 720 a partir de y = 0 |
+| DIREITA | fichas dos FIGURANTES (código `_FIG_`, imagem `F_FIG_*` ou `"figurante": true`) | 4 colunas a partir de x = 7856 |
+| EMBAIXO | arquivo: toda versão antiga de take regerado, **nunca apagada** | a partir de y = 3800 (ou abaixo da última linha de cena), de 760 em 760 |
+
+- Cada sequência do plano leva `"cena"` (ex.: `"HOOK festa"`, `"CLINICA"`, `"CAFE"`, `"NOIVADO"`, `"CTA"`; no molde,
+  `take(..., cena="HOOK festa")`): é a linha do board. Sem o campo, vale a 1ª letra do id (h = hook, t = história,
+  v = virada, c/r = CTA). Exemplo pronto: `CENA` em `moldes/seedance/exemplos/ia13/takes_ia13.py`.
+- Versão nova (`seedance/nova_versao.py antigo=novo`, ou id novo no `VERSAO` do plano + `preparar`): o nó antigo desce
+  para o arquivo e o novo entra na linha da cena, no lugar dele. Nó de take nunca é apagado.
+- Nó gerando (running) não é movido; rode `organizar` de novo depois que ele terminar.
+- Elemento novo: ficha de personagem da história vai à esquerda; figurante leva `_FIG_` no código ou ficha `F_FIG_*`, para ir à direita.
+
 ## 6. Montagem (`projetos/<nome>/ferramentas/montar.py`)
 - `TAKE` (take do roteiro → take aprovado), `FIM`/`INICIO` (aparas), `CORTES` (trechos tirados do meio, ex. o close da Bia
   sentindo o cheiro), `EXTRAS` (efeitos e falas fora de quadro: batidinha + "Ô, Lucas?" no fim do T06).

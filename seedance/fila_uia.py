@@ -73,6 +73,11 @@ def main():
                 G.log("fim (parado)"); return
         with FEITOS.open("a", encoding="utf-8") as f:
             f.write(tid + "\n")
+        try:  # board no padrão (seedance/board.py): o take que acabou de gerar volta para a linha da cena dele
+            import board, dreamina
+            board.organizar(dreamina, plano)
+        except Exception as e:  # organizar nunca para a fila
+            G.log(f"board: não organizei ({e})")
         G.pausa(60, 150)
 
 

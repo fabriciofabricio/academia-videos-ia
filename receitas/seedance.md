@@ -227,7 +227,7 @@ Regras obrigatórias descobertas e validadas na prática no projeto fotorrealist
    lugar social = cenário editado `<LUGAR>_VIVO` (mesma geometria, figurantes com área e ação, lugares e caminhos dos
    protagonistas livres) + bloco "BACKGROUND LIFE" no prompt + o fundo reagindo nas cenas de escândalo. O auditor acusa a falta.
    *(ERROS 16ai; `moldes/seedance/exemplos/ia13/takes_ia13.py` FIGURANTES)*
-2. **Toque no corpo dá 20105** mesmo leve (mão no joelho): casal sentado = braço no encosto do sofá. *(ERROS 16ah)*
+2. **Toque no corpo dá 20105** mesmo leve (mão no joelho): casal sentado = braço no encosto do sofá. *(ERROS 16ah)* Câmera rente ao chão nas pernas de quem está de minivestido também deu 20105: pés e copo caindo = câmera de cima, na altura do joelho. *(ERROS 16aj)*
 3. **O Seedance re-cronometra as falas** com a guia de áudio (até +4 s): a montagem usa o áudio do próprio take, corta o ar
    morto por `escolha.json` "partes" e faz a legenda pela transcrição (Scribe) do take alinhada ao roteiro
    (`moldes/seedance/exemplos/ia13/conferir_audio.py` (ou `seedance/conferir_take.py`), função `eventos_fala` de `moldes/seedance/exemplos/ia13/montar13.py`).

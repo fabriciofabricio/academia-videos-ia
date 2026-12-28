@@ -73,7 +73,7 @@ def _ponto(caixa):
 _VAZIO = """() => { const W = innerWidth, H = innerHeight;
   for (const [fx, fy] of [[0.06, 0.5], [0.06, 0.3], [0.06, 0.7], [0.94, 0.5], [0.5, 0.94], [0.3, 0.9], [0.94, 0.8]]) {
     const x = W * fx, y = H * fy, e = document.elementFromPoint(x, y);
-    if (e && e.closest('.react-flow') && !e.closest('.react-flow__node') && !e.closest('button,[role=dialog],input,textarea'))
+    if (e && e.closest('.react-flow, .infinite-flow') && !e.closest('.react-flow__node') && !e.closest('button,[role=dialog],input,textarea'))
       return [x, y]; }
   return null; }"""
 
@@ -104,6 +104,10 @@ def _trazer_para_tela(pg, loc):
 
 def clicar(pg, loc, timeout=30000):
     """Clique humano num locator do Playwright: rola até ele, leva o mouse em curva, pausa, aperta e solta."""
+    # 22/12: o canvas novo (.infinite-flow) só conta como "visível" o nó que está na tela; rolar antes de exigir visível
+    loc.wait_for(state="attached", timeout=timeout)
+    if loc.bounding_box():
+        _trazer_para_tela(pg, loc)
     loc.wait_for(state="visible", timeout=timeout)
     loc.scroll_into_view_if_needed(timeout=timeout)
     _trazer_para_tela(pg, loc)
@@ -222,9 +226,9 @@ def aba_propria(nav, url, chave):
     evento de mouse espera um quadro (55 s para um clique humano, 06/12). Se estiver lenta, abre o canvas numa JANELA
     PRÓPRIA (fica a 60 quadros/s) e fecha a aba lenta. Janela minimizada ou toda coberta também fica lenta: só avisa."""
     pgs = [x for c in nav.contexts for x in c.pages if chave in x.url]
-    for pg in list(pgs):  # 06/12 (u01b): aba com o canvas caído ("Canvas closed unexpectedly", sem .react-flow): fechar, nunca usar
+    for pg in list(pgs):  # 22/12: o site trocou .react-flow por .infinite-flow (nós seguem .react-flow__node). 06/12 (u01b): aba com o canvas caído ("Canvas closed unexpectedly", sem .react-flow): fechar, nunca usar
         try:
-            if not pg.evaluate("!!document.querySelector('.react-flow')") or "closed unexpectedly" in pg.inner_text("body"):
+            if not pg.evaluate("!!document.querySelector('.react-flow, .infinite-flow')") or "closed unexpectedly" in pg.inner_text("body"):
                 pg.close()
                 pgs.remove(pg)
         except Exception:

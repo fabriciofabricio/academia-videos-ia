@@ -1,5 +1,7 @@
 # Seedance no nível da referência: o que ela faz, o que fazemos, o que falta
 
+> **Animação 3D estilo Pixar (desde 24/12/2026):** siga `receitas/animacao-pixar.md`, que vence esta receita onde as duas discordarem (tabela da §13 de lá): atuação contida, no máximo 3 planos por geração, sem quadro-chave.
+
 06/12/2026. Referência: `m1707520464419296_E_vBcybCu38.mp4` (anúncio Pixar da Lymphoria, a mesma base do ia11).
 Comparado com o nosso `projetos/<nome>/seedance/takes/t02_seedance_2.5_draft.mp4`, que o usuário reprovou: "animação e movimentos horríveis".
 Material medido em `referencias/excelencia/` (cortes, folhas de quadros da referência e do t02).

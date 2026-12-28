@@ -13,8 +13,8 @@ projetos/*
 marcas/*
 !marcas/_modelo/
 
-# Baixados pelo doutor.py --instalar
-modelos/mediapipe/
+# Baixados pelo doutor.py --instalar e pelo molde pixar (LaMa, 200 MB)
+modelos/
 
 # Pastas que as ferramentas criam
 referencias/

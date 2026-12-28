@@ -1,10 +1,18 @@
 ---
 name: seedance
-description: Planeja e gera os takes no Seedance 2.5 pelo Dreamina: trilha-guia, prompt de animador, fila de um take por vez e conferência. Use nas etapas 7 a 9 do formato seedance.
+description: Planeja e gera os takes no Seedance 2.5 pelo Dreamina: trilha-guia, prompt de animador, fila de um take por vez e conferência. Use nas etapas 7 a 9 dos formatos seedance e pixar.
 ---
 
 # /seedance
 
+## Formato `pixar` (animação 3D)
+Siga `receitas/animacao-pixar.md` e a tabela de comandos do `projetos/<nome>/ferramentas/LEIA-ME.md`; o resto desta skill é dos outros estilos.
+1. Pergunte se o aluno tem um vídeo base próprio ou licenciado: com ele, modo A; sem ele, modo B.
+2. Preencha só o `ferramentas/filme.py` (elenco, falas, planos, gerações). `fatias.py tempos` mostra os segundos; `fatias.py json` escreve os prompts.
+3. `orcar` e ok do aluno (⏸), depois o teste de duas gerações: uma sem fala e uma com fala. Confira com `confere.py` (A) ou `folha_takes.py` + `vida.py` (B).
+4. Só então o lote: `fila.py --teto N`. Código 20104: não reenvie nem altere o vídeo-guia; faça o plano pelo modo B. Código 20046: pare tudo.
+
+## Outros estilos
 Leia `receitas/seedance.md` (método) e `seedance/LEIA-ME.md` (operação). Antes de escrever qualquer prompt de take, leia
 `receitas/seedance-direcao.md` e `receitas/seedance-erros.md`; hook/conflito em grupo: `receitas/seedance-hook.md`. O exemplo
 mais completo de prompt dirigido (SET MAP, CAMERA/IN FRAME/ACTION, luz por lugar, figurantes "BACKGROUND LIFE", fala longa

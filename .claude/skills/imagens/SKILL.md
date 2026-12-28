@@ -14,6 +14,8 @@ Leia antes: `receitas/acertar-de-primeira.md` (seções 0 e 2) e os modelos em `
    `projetos/<nome>/lote-imagens.json` (formato em `gemini/LEIA-ME.md`) e rode:
    `python chatgpt/chatgpt.py lote projetos/<nome>/lote-imagens.json --so R1,R2` (ou `gemini/gemini.py lote ...`).
    **Pare e peça aprovação (⏸).**
+   Formato `pixar`: a ficha é outra (cintura para cima, um rosto só, proporção humana, 4:5). Use `ferramentas/fichas.py` e `receitas/animacao-pixar.md` §4; rosto
+   com cara de IA: `receitas/seedance-rosto-e-luz.md`. Esse formato não usa cenário nem quadro inicial.
 3. **Etapa 6.** Cenários 9:16 (um por lugar): vazio só para lugar PRIVADO (quarto, banheiro, consultório). Lugar SOCIAL
    (festa, bar, café, salão, loja, livraria, rua, sala de espera) é gerado vazio e depois EDITADO para `<LUGAR>_VIVO` (anexo =
    o vazio, `FIM_LUGAR_VIVO` do `estilo_imagens.py`) com figurantes de área e ação fixas, deixando livres os lugares e

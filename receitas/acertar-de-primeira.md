@@ -107,6 +107,15 @@ O usuário reprovou o esquete "muito parado, só os dois conversando na cadeira"
 - payoff visual (ficha "depois") e produto na tela (tela verde + app por código).
 Receita completa e exemplo: `receitas/realista.md` §7b, `projetos/<nome>/`.
 
+## 5c. Gente viva em todo plano, na medida certa
+Dois vídeos de exemplo erraram para lados opostos, e os dois foram reprovados: um "muito parado", com o fundo que parecia "apenas uma imagem"; o outro agitado, com "reações estranhas e
+movimentos não naturais". O que vale:
+- **Protagonista contido:** uma emoção por plano, piscada, respiração, um gesto com motivo. Plano de escuta é quieto; plano de ação tem ação.
+- **Fundo de lugar com gente é específico:** três ou mais pessoas, cada uma com sua ação, e alguém atravessando o quadro. "Everybody moves" vira papel de parede.
+- Zoom e chicote dentro do próprio take, com borrão, e nunca como efeito na edição.
+- Olhe a folha **do fundo** antes de aprovar, além da folha dos personagens.
+Receitas: `receitas/seedance-fundo-vivo.md` (fundo e transição) e `receitas/animacao-pixar.md` (animação).
+
 ## 6. Jeito de trabalhar com o usuário
 - **Junte todas as notas antes de gerar** de novo; uma rodada de Colab por vez. Pergunte "mais alguma coisa antes do Colab?".
 - Toda correção vem com **folha "antes | depois"** (arquivo de imagem com rótulos), aberta na tela dele.
@@ -121,6 +130,7 @@ Receita completa e exemplo: `receitas/realista.md` §7b, `projetos/<nome>/`.
 ## Checklist antes de mandar para o Colab (ou para o Seedance)
 - [ ] O usuário escolheu o motor desta rodada (seção 0) e viu quanto sobra do limite?
 - [ ] Cada personagem de cada cena está na imagem com a ficha anexada (nenhum lugar "vazio" que a IA vá preencher)?
+- [ ] Plano quieto está quieto, plano de ação tem ação, e o fundo de lugar com gente tem pessoas específicas se mexendo (seção 5c)?
 - [ ] Celulares: tela verde de frente para a câmera, uma mão só, pegada natural, a mão é do personagem certo?
 - [ ] Nenhum reflexo/vidro entre a câmera e o rosto? Ninguém atravessando vidro, mesa ou parede?
 - [ ] Antes/depois exagerados e mostrados em cenas separadas?

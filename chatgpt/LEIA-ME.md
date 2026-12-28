@@ -44,6 +44,8 @@ Se o gasto do ChatGPT for maior que o do `historico.csv`, a diferença é uso pe
   1024×1536) — **nenhum pedido ao servidor**. A API da conversa (`/backend-api/conversation/<id>` + `files/download`) é só
   último recurso. **Não consulte a API em laço:** com 3 abas a cada 3 s o ChatGPT devolveu **HTTP 429** por vários minutos
   (cara de robô). Com a página, 3 abas rodaram sem 429.
+- **"A network error occurred" em todas as abas = 429 da conta** (caso real: ~70 imagens em 30 min com 8 abas). A cota de imagens segue cheia.
+  O lote agora percebe na hora (antes esperava 15 min por aba). Pare o lote, espere ~20 min sem abrir abas e volte com 3 a 4 abas. Não reinicie várias vezes seguidas.
 - `--abas 3` (padrão): 3 imagens ao mesmo tempo; só uma aba digita por vez, com 6–15 s de intervalo. ~1 imagem/min no total.
   Desde 30/11/2026 todas as abas carregam o chatgpt.com logo de cara (`_abrir`, fora da trava) e esperam a vez já prontas;
   antes ficavam em `about:blank` até chegar a vez de digitar.

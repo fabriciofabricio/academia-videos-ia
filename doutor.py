@@ -25,7 +25,7 @@ MEDIAPIPE_URL = ("https://storage.googleapis.com/mediapipe-models/face_landmarke
                  "face_landmarker.task")
 PACOTES = {  # módulo -> pacote do pip
     "gemini_webapi": "gemini-webapi", "playwright": "playwright", "curl_cffi": "curl_cffi", "PIL": "Pillow",
-    "numpy": "numpy", "scipy": "scipy", "cv2": "opencv-python", "mediapipe": "mediapipe", "rembg": "rembg[cpu]",
+    "numpy": "numpy", "scipy": "scipy", "cv2": "opencv-python", "soundfile": "soundfile", "fontTools": "fonttools", "mediapipe": "mediapipe", "rembg": "rembg[cpu]",
     "requests": "requests", "faster_whisper": "faster-whisper", "yt_dlp": "yt-dlp", "gdown": "gdown",
 }
 

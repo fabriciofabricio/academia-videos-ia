@@ -75,7 +75,7 @@ with sync_playwright() as p:
         pg.reload()
         esperar(pg, random.uniform(6, 9))
         # o nó do React Flow tem data-testid="rf__node-<nodeId>" (o rótulo de texto some com o zoom afastado)
-        clicar(pg, pg.locator(f'[data-testid="rf__node-{no}"]').first)
+        clicar(pg, pg.locator(f'[data-testid="rf__node-{no}"], [data-id="{no}"]').first)
         esperar(pg, random.uniform(3, 5))
         corpo = pg.inner_text("body")
         if "9:16" not in corpo or res.lower() not in corpo.lower():  # "9:16 720P" ou "9:16" + "480p draft"

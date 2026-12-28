@@ -6,8 +6,11 @@ que faz a mesma coisa sozinho, pela sua conta (**ChatGPT**, **Gemini**, **Eleven
 - **Para instalar do zero:** [COMECE-AQUI.md](COMECE-AQUI.md)
 - **Como integrar todas as contas e ferramentas:** [INTEGRACOES.md](INTEGRACOES.md)
 - **Seedance 2.5 × Open Source no Colab (o que funciona em cada um):** [receitas/seedance.md](receitas/seedance.md) · [receitas/modelos-por-cena.md](receitas/modelos-por-cena.md)
+- **Todas as receitas, a ordem de leitura e o que ainda vale:** [receitas/LEIA-ME.md](receitas/LEIA-ME.md)
+- **Animação 3D estilo Pixar no Seedance 2.5 (padrão desde 24/12/2026):** [receitas/animacao-pixar.md](receitas/animacao-pixar.md) · ferramentas em [moldes/pixar/](moldes/pixar/LEIA-ME.md)
+- **Copy de anúncio longo para qualquer produto:** [receitas/copy-novela-anuncio.md](receitas/copy-novela-anuncio.md)
 - **Novela/anúncio cinematográfico no Seedance 2.5, do roteiro ao take** (o caminho que dá o resultado dos vídeos de exemplo):
-  1. copy e estrutura: [receitas/seedance-copy.md](receitas/seedance-copy.md) · [receitas/seedance-roteiros-base.md](receitas/seedance-roteiros-base.md)
+  1. copy e estrutura: [receitas/copy-novela-anuncio.md](receitas/copy-novela-anuncio.md) · [receitas/seedance-copy.md](receitas/seedance-copy.md) · [receitas/seedance-roteiros-base.md](receitas/seedance-roteiros-base.md)
   2. hook de conflito: [receitas/seedance-hook.md](receitas/seedance-hook.md)
   3. direção de câmera e planta do lugar: [receitas/seedance-direcao.md](receitas/seedance-direcao.md)
   4. todo erro que já obrigou a regerar, com o conserto: [receitas/seedance-erros.md](receitas/seedance-erros.md)
@@ -39,6 +42,7 @@ Abra o Claude Code na pasta (`claude`) e use as skills:
 
 | Formato | Receita | Exemplo real |
 |---|---|---|
+| `pixar` | `receitas/animacao-pixar.md` | ia22, novelinha cantada 3D (3 min 53 s, 137 planos) |
 | `seedance` | `receitas/seedance.md` | ia11, desodorante Frescor da Mata (Pixar, ~2 min) |
 | `narracao` | `receitas/narracao.md` | ia1, sabonete Alma da Roça (narração + apresentador) |
 | `realista` | `receitas/realista.md` | ia6, diálogo fotorrealista com lip-sync |
@@ -59,7 +63,7 @@ Abra o Claude Code na pasta (`claude`) e use as skills:
 | `moldes/` | ferramentas de um vídeo aprovado de cada formato, copiadas para cada projeto novo |
 | `animacao-3d/` | animação 3D no computador (Remotion + modelos grátis da Kenney); guia em `animacao-3d/LEIA-ME.md` |
 | `assets/3d/` | onde você salva os kits baixados da Kenney (guia passo a passo em `assets/3d/LEIA-ME.md`) |
-| `receitas/` | o passo a passo de cada formato, com custos e lições reais |
+| `receitas/` | o passo a passo de cada formato, com custos e lições reais (índice em `receitas/LEIA-ME.md`) |
 | `modelos-de-prompt/` | prompts-base para fichas, cenários, produto, efeitos e takes |
 | `marcas/` | modelo da ficha de marca |
 | `projetos/` | os seus vídeos (ficam fora do git) |

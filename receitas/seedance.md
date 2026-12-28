@@ -1,5 +1,7 @@
 # PADRÃO de todo vídeo no Seedance 2.5 — método do ia11 (exemplo: história estilo Pixar "Up")
 
+> **Animação 3D estilo Pixar (desde 24/12/2026):** siga `receitas/animacao-pixar.md`, que vence esta receita onde as duas discordarem (tabela da §13 de lá): atuação contida, no máximo 3 planos por geração, sem quadro-chave. Daqui continuam valendo roteiro, vozes, montagem e CTA.
+
 > **Como ler esta receita:** ela conta como o vídeo de exemplo foi feito, com os números reais. Onde aparece `projetos/<nome>/`, troque pelo seu projeto (criado com `python kit/novo.py`). O passo a passo resumido de cada etapa está no `CLAUDE.md` e nas skills; aqui fica o detalhe e o porquê.
 
 > **Este é o modelo padrão de geração no Seedance desde 06/12/2026.** O ia11 (O Aristocrata, Desodorante Natural Frescor
@@ -237,6 +239,31 @@ Regras obrigatórias descobertas e validadas na prática no projeto fotorrealist
 6. **Gerar no Chrome do usuário com ele usando o PC**: o `gerar_uia.py` espera janela sempre-por-cima (PiP) sair do canvas,
    não puxa o foco à toa, acerta o zoom e rola o canvas procurando o nó; Generate por Invoke se o ponto estiver coberto.
    Geração "canceled" sem código = alguém gerou outro nó (1 vaga no Ilimitado): refazer com id novo.
+
+## 7b3. Lições de som, montagem e lote (ia13 a ia22, 14 a 24/12)
+**Abertura**
+- O quadro 0 já tem algo acontecendo. Se a imagem não prende, corte a abertura exatamente na primeira palavra da fala. Cartela de hook entra por cima, nunca antes.
+
+**Som**
+- **Uma trilha só por filme.** O Seedance inventa música em alguns takes, mesmo pedindo som seco, e ela recomeça a cada corte. Na montagem: voz do próprio take separada pelo Demucs, o
+  resto do take a cerca de −10 dB e **uma composição contínua** por cima, com uma seção por ato (`trilha_unica.py`). Cada versão de hook tem duração própria, então tem composição própria.
+- **A trilha abaixa por conversa, e não a cada palavra** (`mixar.py`): 13 dB durante a conversa inteira, pausas menores que 1,6 s não a deixam voltar, e a faixa de 1 a 4 kHz dela é cavada.
+  Alvo: diálogo 12 a 16 dB acima da música.
+- **Fala com chiado ou palavra embolada:** use a gravação bruta do ElevenLabs, sem esticar. Parta só em silêncio real (−50 dB ou menos) e ponha cada frase onde a boca a diz
+  (`moldes/seedance/exemplos/ia13/remendar_fala.py`). Esticar palavra por palavra deixou o agudo metálico. Ouça a prévia antes de levar ao filme.
+
+**Montagem**
+- **Posicione som e legenda pela duração real de cada pedaço (quadros ÷ fps).** Somar as durações previstas deixou 0,44 s de atraso no fim de um filme de 30 takes. Confira com `sincronia.py`
+  no começo, no meio e no fim.
+- **Legenda:** bloco de 1 a 4 palavras; a palavra dita fica amarela e dá um pulo (`moldes/pixar/legenda.py`).
+- **Telas verdes:** `varrer.py` acha sobra de verde no filme inteiro. O rastreio mais novo, que aguenta celular deitado, cortado pela borda e reflexo na mão, é o `moldes/pixar/rastreio.py`.
+- **Correção pequena em vídeo pronto:** refaça só o trecho e grave como versão nova. Se só o som muda, troque o som e copie o vídeo (`-c:v copy`).
+- **Render de mais de 10 minutos:** rode num processo separado do Claude Code. Fechar a janela já matou o mesmo render duas vezes, perto do fim.
+
+**Geração**
+- **Trecho refeito no lugar do take inteiro:** um take novo só com o plano que falhou (id terminado em `p`) custa cerca de um terço e entra no corte.
+- **Figurante que aparece mais de uma vez tem ficha**, com nome próprio no prompt. Ficha refeita = código novo do elemento.
+- **Elenco do tamanho do público:** em anúncio para 55+, protagonista e mentora têm a idade real, com cara de gente bem cuidada (`receitas/copy-publico-maduro.md`).
 
 ## 7c. CTA em narração (padrão desde o ia12, 11/12; referências `referencias/cta1.mp4` (vídeos de referência: fora do repositório, baixe os seus) e `cta2.mp4`)
 

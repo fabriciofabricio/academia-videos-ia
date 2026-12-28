@@ -1,5 +1,7 @@
 # Molde Seedance (método do ia11)
 
+> Animação 3D estilo Pixar: use o molde `moldes/pixar/` (`--formato pixar`), padrão desde 24/12/2026. Este serve para os outros estilos.
+
 Estas são as ferramentas do ia11 (O Aristocrata, desodorante natural Frescor da Mata, comédia estilo Pixar de ~2 min),
 o melhor vídeo feito com o método. Elas vêm **preenchidas com o ia11** de propósito: são o exemplo que o Claude Code segue ao
 adaptar para o seu roteiro. `python kit/novo.py NOME --formato seedance` copia tudo para `projetos/NOME/ferramentas/`.
@@ -17,6 +19,9 @@ Receita completa: `receitas/seedance.md`. Operação do Dreamina: `seedance/LEIA
 | `montar.py` | `TAKE`, `ATO`, `CORTES`, `EXTRAS`, `HOLD`, `FIM`, `ECO` e a cartela (claims só do site) | montagem |
 | `auditar_prompts.py` | nada: varre o `takes.json` atrás de todo erro que já obrigou a regerar (sem SET MAP, plano sem CAMERA/IN FRAME/ACTION, frase negativa, toque no corpo, celular sem lado da tela, olhar para a lente, lugar social sem gente...) | antes de mandar ao canvas |
 | `blocos_hook.py` | os blocos prontos do hook de conflito em grupo (`receitas/seedance-hook.md`) | prompt do hook |
+| `trilha_unica.py` | `GLOBAL` e `SECOES`: uma composição contínua para o filme todo, com uma seção por ato (no lugar do `trilha.py`) | música |
+| `mixar.py` | nada: junta diálogo e música abaixando a trilha por conversa, e mede a diferença | montagem |
+| `sincronia.py`, `varrer.py` | nada: boca × voz no filme pronto; sobra de tela verde e quadro invertido | conferência |
 | `folha_real.py` | nada: folha dos planos REAIS do take (detecta os cortes); revise por ela, não pelos tempos previstos | depois de cada take |
 | `exemplos/` | NÃO copie: são os arquivos reais de vídeos aprovados para ler e imitar (veja `exemplos/LEIA-ME.md`) | consulta |
 

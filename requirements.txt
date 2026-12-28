@@ -11,10 +11,12 @@ numpy
 scipy
 Pillow
 opencv-python
+soundfile                 # leitura e escrita de áudio (mixar.py)
+fonttools                 # largura das letras na legenda (moldes/pixar)
 mediapipe                 # rosto e boca (lip-sync, escolha de takes)
 rembg[cpu]                # recorte de fundo
 faster-whisper            # transcrição local (alinhar legenda)
-demucs                    # separa a voz do fundo do take (montagem do Seedance)
+demucs                    # separa a voz do fundo do take (montagem do Seedance); traz o torch, usado para apagar legenda (moldes/pixar)
 yt-dlp                    # baixar referência
 gdown                     # baixar do Google Drive
 pywinauto; sys_platform == "win32"   # Seedance: gerar clicando no seu Chrome normal (seedance/gerar_uia.py)

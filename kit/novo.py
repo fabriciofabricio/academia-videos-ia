@@ -60,6 +60,13 @@ def copiar_molde(dest, formato):
         print(f"  cena: animacao-3d/src/videos/{dest.name}/ (story.ts = tempo e câmera; world.ts = cenário)")
         print(f"  imagem do personagem (opcional): animacao-3d/public/videos/{dest.name}/personagem.png")
         return
+    if f["molde"] == "pixar":
+        shutil.copytree(molde, dest / "ferramentas", ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "fontes"))
+        shutil.copytree(molde / "fontes", dest / "fontes")
+        for d in ("seedance/imagens", "seedance/takes", "seedance/guias", "fontes/ref", "render"):
+            (dest / d).mkdir(parents=True, exist_ok=True)
+        print(f"  os dados do vídeo ficam em projetos/{dest.name}/ferramentas/filme.py (vem com 3 planos de exemplo)")
+        return
     if f["molde"] == "seedance":
         (dest / "ferramentas").mkdir()
         for py in molde.glob("*.py"):

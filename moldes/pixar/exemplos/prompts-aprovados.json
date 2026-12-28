@@ -1,0 +1,125 @@
+[
+ {
+  "id": "P0050j",
+  "modo": "A",
+  "duracao": 8,
+  "entrada": {
+   "vid": "P0050",
+   "elenco": [
+    [
+     "LEO7",
+     "LEO (28, lean brown-skinned man, short fine dark-brown curls with soft caramel tips, thin moustache, short patchy beard, plain deep-TEAL button shirt, black jeans)"
+    ],
+    [
+     "DUDA4",
+     "DUDA (25, woman, long dark hair with honey-caramel front ribbons, gold hoops, glossy CERISE turtleneck, light-blue jeans)"
+    ],
+    [
+     "HOST",
+     "HOST (slim man, neat short black hair, royal-BLUE sequin blazer)"
+    ]
+   ],
+   "planos": [
+    [
+     0.0,
+     3.25,
+     "from behind HOST's shoulder climbing the stairs: LEO kneels, DUDA stands arms crossed in her cerise turtleneck and LIGHT-BLUE JEANS; HOST's arm holds the microphone out to DUDA; LEO looks up at her"
+    ],
+    [
+     3.25,
+     8.0,
+     "close-up of DUDA, her whole head with the hair on both sides, the neck and the shoulders in frame, exactly the distance of the clip; the black foam microphone with its plain blue cube stands low in front of her chest; she speaks"
+    ]
+   ],
+   "quem_e_quem": "kneeling man = LEO, woman = DUDA, man in the sequin blazer = HOST",
+   "muda": "the microphone cube is one flat plain blue on every side; below the waist DUDA wears pale light-BLUE DENIM JEANS from waistband to hem, exactly the jeans of the woman in the motion clip; only her turtleneck is cerise, there are no red trousers",
+   "falas": [
+    [
+     3.349,
+     7.212,
+     "DUDA",
+     "Não. Desculpa. Eu não caso com homem largado assim",
+     "cool, dry, contemptuous"
+    ]
+   ]
+  },
+  "prompt": [
+   "CAST: {EL:LEO7} = LEO (28, lean brown-skinned man, short fine dark-brown curls with soft caramel tips, thin moustache, short patchy beard, plain deep-TEAL button shirt, black jeans). {EL:DUDA4} = DUDA (25, woman, long dark hair with honey-caramel front ribbons, gold hoops, glossy CERISE turtleneck, light-blue jeans). {EL:HOST} = HOST (slim man, neat short black hair, royal-BLUE sequin blazer).",
+   "{AUD} is the FINISHED voice track of this film, already in place: it plays unchanged from 0.0 s, same voice, same rhythm; never re-record, delay or stretch it; no other voice, no music. From second 3.3 to second 7.2 DUDA says the line of {AUD} in Brazilian Portuguese, in ONE breath, no pause anywhere: \"não desculpa eu não caso com homem largado assim\" (cool, dry, contemptuous). The track is SILENT before second 3.3 and nobody speaks until then; the line is said only ONCE. The lips follow every syllable of {AUD}. Nobody else speaks.",
+   "MOTION SOURCE: {VID:P0050}. Recreate that clip SHOT FOR SHOT with OUR cast: exactly 2 shots, cut at 3.2 s, no other shot and no other cut, the same camera, lens, framing and distance (nobody larger or closer to the edge than in the clip), the same places, light and colours, the same poses, and frame by frame the same facial expression (same eye opening, same brows, same mouth, open where it is open, frightened where it is frightened, smiling only where it smiles) and the same small eye, head, hand and body movements at the same speed, the same background people and their movements, the same motion-blurred camera moves.",
+   "[0.0-3.2s] from behind HOST's shoulder climbing the stairs: LEO kneels, DUDA stands arms crossed in her cerise turtleneck and LIGHT-BLUE JEANS; HOST's arm holds the microphone out to DUDA; LEO looks up at her.\n[3.2-8.0s] close-up of DUDA, her whole head with the hair on both sides, the neck and the shoulders in frame, exactly the distance of the clip; the black foam microphone with its plain blue cube stands low in front of her chest; she speaks.",
+   "RECAST: kneeling man = LEO, woman = DUDA, man in the sequin blazer = HOST. Faces, hair and clothes come only from the character sheets, never from the video.",
+   "CHANGED ON PURPOSE: the microphone cube is one flat plain blue on every side; below the waist DUDA wears pale light-BLUE DENIM JEANS from waistband to hem, exactly the jeans of the woman in the motion clip; only her turtleneck is cerise, there are no red trousers.",
+   "The performance is quiet and true: only what the clip shows, nothing added. Faces and hands keep correct anatomy. No letters, brands or emblems anywhere."
+  ]
+ },
+ {
+  "id": "P0900p",
+  "modo": "B",
+  "duracao": 6,
+  "entrada": {
+   "elenco": [
+    [
+     "L6_JE",
+     "LEO (28, lean brown-skinned man, NEW LOOK: short dark-brown curls, clean skin fade, neat short full beard with a crisp jaw line, dark DENIM jacket over a black T-shirt)"
+    ],
+    [
+     "M_OT",
+     "DRIVER (62, man, checked flat cap, grey bushy moustache, big round nose, brown cardigan)"
+    ]
+   ],
+   "planos": [
+    [
+     "through the windshield of a dark-blue taxi on a city street. Medium two-shot from outside: the windshield fills the middle of the frame, the dark-blue hood the lower third, the roof edge, sky and brick buildings the top. LEO sits upright in the passenger seat on the LEFT side of the picture, his whole head and chest visible, his face the size of one sixth of the picture width; DRIVER sits on the RIGHT, both hands on the wheel, his head a little higher than LEO's. Warm late-afternoon sun from the side, soft shade inside the car",
+     "fixed on the hood, it only trembles a little with the road and drifts very slowly closer. The street slides past softly in the side and rear windows, buildings and sky glide by above the roof",
+     [
+      [
+       0,
+       1.6,
+       "both sit upright and look ahead at the road, mouths closed, small sway of the car; LEO's head is straight and vertical, calm, facing the camera, a tiny private smile"
+      ],
+      [
+       1.6,
+       3.2,
+       "DRIVER's eyes go to LEO, back to the road, then to LEO again; his head turns slowly, his brows rise, his eyes open wide"
+      ],
+      [
+       3.2,
+       5.7,
+       "DRIVER, his head turned to LEO, hands still on the wheel, says the line, amazed and warm; small nods on the stressed words. LEO keeps looking ahead, head straight"
+      ],
+      [
+       5.7,
+       6.0,
+       "DRIVER closes his mouth and keeps looking at him; LEO's smile grows a little at one corner of the mouth"
+      ]
+     ]
+    ]
+   ],
+   "falas": [
+    [
+     3.29,
+     5.67,
+     "DRIVER",
+     "Rapaz, o que que tu fez, filho?",
+     "amazed, warm, hoarse"
+    ]
+   ],
+   "reforcos": [
+    [
+     "DRIVER",
+     "Kdrv",
+     "the same long narrow head, brown skin, big round nose, thick grey moustache, checked flat cap, brown cardigan"
+    ]
+   ]
+  },
+  "prompt": [
+   "CAST: {EL:L6_JE} = LEO (28, lean brown-skinned man, NEW LOOK: short dark-brown curls, clean skin fade, neat short full beard with a crisp jaw line, dark DENIM jacket over a black T-shirt). {EL:M_OT} = DRIVER (62, man, checked flat cap, grey bushy moustache, big round nose, brown cardigan). DRIVER is exactly the man of {IMG:Kdrv}: the same long narrow head, brown skin, big round nose, thick grey moustache, checked flat cap, brown cardigan.",
+   "{AUD} is the FINISHED voice track of this film, already in place: it plays unchanged from 0.0 s, same voice, same rhythm; never re-record, delay or stretch it; no other voice, no music. From second 3.3 to second 5.7 DRIVER says the line of {AUD} in Brazilian Portuguese, in ONE breath, no pause anywhere: \"rapaz o que que tu fez filho\" (amazed, warm, hoarse). The track is SILENT before second 3.3 and nobody speaks until then; the line is said only ONCE. The lips follow every syllable of {AUD}. Nobody else speaks.",
+   "One single continuous shot, no cut, through the windshield of a dark-blue taxi on a city street. Medium two-shot from outside: the windshield fills the middle of the frame, the dark-blue hood the lower third, the roof edge, sky and brick buildings the top. LEO sits upright in the passenger seat on the LEFT side of the picture, his whole head and chest visible, his face the size of one sixth of the picture width; DRIVER sits on the RIGHT, both hands on the wheel, his head a little higher than LEO's. Warm late-afternoon sun from the side, soft shade inside the car.",
+   "CAMERA: fixed on the hood, it only trembles a little with the road and drifts very slowly closer. The street slides past softly in the side and rear windows, buildings and sky glide by above the roof.",
+   "[0.0-1.6s] both sit upright and look ahead at the road, mouths closed, small sway of the car; LEO's head is straight and vertical, calm, facing the camera, a tiny private smile.\n[1.6-3.2s] DRIVER's eyes go to LEO, back to the road, then to LEO again; his head turns slowly, his brows rise, his eyes open wide.\n[3.2-5.7s] DRIVER, his head turned to LEO, hands still on the wheel, says the line, amazed and warm; small nods on the stressed words. LEO keeps looking ahead, head straight.\n[5.7-6.0s] DRIVER closes his mouth and keeps looking at him; LEO's smile grows a little at one corner of the mouth.",
+   "The performance is quiet and true: small eye, brow and head movements, no waving hands, no big gestures, nobody leans over. Faces and hands keep correct anatomy. No letters, brands or emblems anywhere."
+  ]
+ }
+]

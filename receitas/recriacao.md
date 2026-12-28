@@ -1,5 +1,7 @@
 # Processo: recriar um vídeo de referência (só imagem + música), trocando personagem, cenário e marca
 
+> **Recriação 3D/animada no Seedance (desde 24/12/2026):** siga `receitas/animacao-pixar.md` (formato `pixar`): o seu vídeo base guia o movimento, sem quadro-chave. Use base própria ou licenciada (§14 de lá).
+
 > **Como ler esta receita:** ela conta como o vídeo de exemplo foi feito, com os números reais. Onde aparece `projetos/<nome>/`, troque pelo seu projeto (criado com `python kit/novo.py`). O passo a passo resumido de cada etapa está no `CLAUDE.md` e nas skills; aqui fica o detalhe e o porquê.
 
 Receita do **ia2** ("glow-up do Caramelo" para a Faciality, aprovado pelo usuário em 2026-11-20, "ficou perfeito").

@@ -1,5 +1,7 @@
 # Processo: vídeo de HISTÓRIA CANTADA (Suno) — receita do ia3
 
+> **Animação 3D estilo Pixar (desde 24/12/2026):** siga `receitas/animacao-pixar.md`, que vence esta receita onde as duas discordarem (tabela da §13 de lá): atuação contida, no máximo 3 planos por geração, sem quadro-chave.
+
 > **Como ler esta receita:** ela conta como o vídeo de exemplo foi feito, com os números reais. Onde aparece `projetos/<nome>/`, troque pelo seu projeto (criado com `python kit/novo.py`). O passo a passo resumido de cada etapa está no `CLAUDE.md` e nas skills; aqui fica o detalhe e o porquê.
 
 Receita do **ia3** ("Faciality: o protocolo do Rafael", 3min29s, aprovado pelo usuário em 2026-11-21: "o vídeo ficou perfeito").

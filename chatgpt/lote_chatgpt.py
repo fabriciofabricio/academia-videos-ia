@@ -195,6 +195,11 @@ async def _clicar(loc, so_focar=False):
 
 
 async def _enviar(pg, prompt, anexos, estado, aberta=False):
+    rec = estado.setdefault("recusas", [])
+    if not estado.get("ouvindo"):
+        estado["ouvindo"] = True
+        pg.on("response", lambda r: rec.append(f"{r.status} {r.request.method} {r.url.split('?')[0][:120]}") if r.status >= 400 or "/conversation" in r.url else None)
+        pg.on("requestfailed", lambda r: rec.append(f"FALHOU {r.method} {r.url.split('?')[0][:120]} {r.failure}"))
     if not aberta:
         await _abrir(pg)
     caixa = pg.locator("#prompt-textarea, div.ProseMirror[contenteditable=true]").first
@@ -259,6 +264,20 @@ async def _esperar(pg, estado, timeout_s):
         if m and m.group(1) != estado.get("cid"):
             estado["cid"] = m.group(1)
             print(f"    [{estado.get('cod')}] conversa {estado['cid']}", flush=True)
+        if time.time() - t0 > 25:       # 22/12: "A network error occurred" deixava as abas paradas até o tempo esgotar
+            try:
+                caiu = await W(pg.evaluate("() => document.body.innerText.slice(-1500).includes('A network error occurred')"))
+            except Exception:
+                caiu = False
+            if caiu:
+                try:                        # diagnóstico: o que a página mostra e os últimos pedidos recusados (sem cookies)
+                    from chatgpt import DADOS as _D
+                    (_D / "uso").mkdir(exist_ok=True)
+                    (_D / "uso" / "erro_rede.txt").write_text("\n".join(estado.get("recusas", [])[-25:]) + "\n----\n" + await W(pg.evaluate("() => document.body.innerText.slice(-1200)")), encoding="utf-8")
+                    await W(pg.screenshot(path=str(_D / "uso" / "erro_rede.png"), timeout=15000), 20)
+                except Exception as x:
+                    print("    (diagnóstico falhou:", str(x)[:120], ")")
+                return None, "erro de rede na página"
         if not estado.get("cid"):
             continue
         try:
@@ -333,6 +352,13 @@ async def rodar(a, lote, base, conta):
             while not fila_q.empty():
                 if proc.poll() is not None:
                     return
+                if cont.get("rede", 0) >= 3:
+                    n = 0
+                    while not fila_q.empty():
+                        fila_q.get_nowait(); n += 1
+                    if n:
+                        print(f"FREIO DA CONTA: 3 erros de rede seguidos; parei com {n} na fila. Espere ~30 min e rode de novo.", flush=True)
+                    return
                 n, item = fila_q.get_nowait()
                 chat, img, dest, existentes = item
                 for e in [e for e in existentes if e.exists()]:
@@ -359,12 +385,17 @@ async def rodar(a, lote, base, conta):
                             pass
                     cids.append(estado.get("cid"))
                     if dados:
+                        cont["rede"] = 0
                         tam = gravar_imagem(dados, dest, img.get("formato") or lote.get("formato", "9:16"))
                         res = f"ok: {dest.name} {tam[0]}x{tam[1]} ({time.time() - t0:.0f}s)"
                         if not getattr(a, "manter_chats", False):
                             await apagar(pg, cids)
                         break
                     print(f"    [{img['codigo']}] falhou: {msg}", flush=True)
+                    if "erro de rede" in msg:              # 3 seguidos = freio da conta (429): insistir só piora
+                        cont["rede"] = cont.get("rede", 0) + 1
+                        if cont["rede"] >= 3:
+                            break
                     if "limit" in msg.lower() or "limite" in msg.lower():
                         break
                     await asyncio.sleep(random.uniform(15, 30))

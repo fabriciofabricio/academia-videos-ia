@@ -566,6 +566,10 @@ python seedance/fila_uia.py projetos/<nome>/seedance/takes.json projetos/<nome>/
 ### Operação: contas, limites e travas
 
 - **Sempre comece no `seedance_2.5_draft` (480p):** o rascunho custa uma fração do 1080p e valida composição, atuação e fala. Só promova (`promote`) ou gere o final quando o take estiver 100% aprovado (prazo de promoção: 7 dias).
+- **Canvas novo do site (desde 22/12/2026):** o Dreamina passou a desenhar os nós de outro jeito (`.infinite-flow`), e os que estão fora da tela não recebem clique. As ferramentas do
+  repositório já aceitam os dois formatos, mas o clique automático no site (`gerar_web.py`) ainda pode não achar o nó. Se falhar, gere pela CLI: `python seedance/dreamina.py gerar <takes.json> --ids X --teto N`.
+- **O `orcar` mostra menos do que é cobrado:** um take de 17 s em draft 480p foi orçado em 1.156 créditos e custou 1.972 (cerca de 116 por segundo). Em outro vídeo saiu a 160 por segundo.
+  Confira o saldo antes e depois do primeiro take e use o valor medido para o teto.
 - **Trava 20046 "unusual activity":** depois de ~20 gerações em 24 h a conta recusa tudo (site e CLI) por horas, em janela
   móvel. Insistir prolonga. Planeje **~20 takes por dia** por conta e priorize os takes que mais mudam o filme. Outro canal **não** contorna: a trava é da conta.
 - **Chrome do Dreamina congelado:** a aba trava e o Playwright fica 3 min esperando. Teste com `Runtime.evaluate` direto no

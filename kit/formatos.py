@@ -5,8 +5,12 @@ Usado por kit/novo.py (criar o projeto) e kit/estado.py (o checklist do /continu
 
 FORMATOS = {
     "seedance": {
-        "nome": "Diálogo animado no Seedance 2.5 (qualquer estilo: Pixar, anime, realista)",
+        "nome": "Diálogo no Seedance 2.5 (anime, realista, outros estilos; estilo Pixar: use o formato pixar)",
         "molde": "seedance", "receita": "receitas/seedance.md", "aula": "Trilha 7 e t8-a1",
+    },
+    "pixar": {
+        "nome": "Animação 3D estilo Pixar no Seedance 2.5 (padrão desde 24/12/2026; com ou sem vídeo base)",
+        "molde": "pixar", "receita": "receitas/animacao-pixar.md", "aula": "Trilha 7",
     },
     "narracao": {
         "nome": "Anúncio com narração e apresentador (Colab)",

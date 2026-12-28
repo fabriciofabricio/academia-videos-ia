@@ -48,7 +48,10 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 - Quando o aluno perguntar "por quê", responda com o conceito em 2 ou 3 frases e um número real (custo, tempo, limite).
 
 ## Regras que já custaram retrabalho (não repita)
-**Roteiro** (Seedance: leia antes `receitas/seedance-copy.md` e `receitas/seedance-roteiros-base.md`)
+**Roteiro** (anúncio longo ou novela, qualquer produto: leia antes `receitas/copy-novela-anuncio.md`; Seedance: também `receitas/seedance-copy.md`)
+- Escolha o motor pelo público antes de escrever: humilhação que pede vingança (homem 35 a 60) ou invisibilidade que pede para ser vista (mulher 50+). Preencha o molde
+  da §8 da receita e passe o checklist da §9. Estudos de apoio: `receitas/copy-anuncios-longos.md` e `receitas/copy-publico-maduro.md`.
+- O quadro 0 já tem algo acontecendo; se a imagem não prende, o corte começa na primeira palavra da fala.
 - Siga o protocolo de copy das novelas-base: hook nos 2 primeiros segundos (flagra, humilhação, segredo), virada, prova
   mostrada (não contada) e CTA em narração do protagonista sobre a vida nova (`receitas/seedance.md` §7c).
 - Use só as promessas que o site do produto faz, lido no dia (`marca.json > promessas_permitidas`, data em `lido_em`).
@@ -82,7 +85,16 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 - Os modelos saem em "câmera lenta": acelere 1,15 a 1,3× os planos sem fala. Nunca escreva "slowly" no prompt.
 - Transição dentro da imagem (corte no movimento, gesto que continua). Nada de efeito de editor (xfade).
 
-**Seedance 2.5 pelo Dreamina** (`receitas/seedance.md`, `modelos-de-prompt/take-seedance.md`, `seedance/LEIA-ME.md`)
+**Animação 3D estilo Pixar no Seedance** (`receitas/animacao-pixar.md`, formato `pixar`, padrão desde 24/12/2026)
+- Vence as regras de Seedance abaixo onde discordar. Dois modos: **A**, um vídeo base do aluno (próprio ou licenciado) guia o movimento; **B**, sem vídeo base, com quadro, câmera e ações
+  pequenas escritos. No primeiro vídeo pelo modo B, gere só o hook e mostre antes do resto.
+- Elenco só por fichas de proporção humana e cabelo natural, **sem quadro-chave**; atuação contida; no máximo 3 planos por geração, de 4 a 8 s.
+- A voz final é o áudio-guia, 1,4× mais lenta; a montagem acelera. Os dados do vídeo ficam num arquivo só: `projetos/<nome>/ferramentas/filme.py`.
+- Os blocos de texto do `blocos_pixar.py` são os aprovados e têm frases com "no" e "never": use como estão. A regra de texto 100% positivo vale para os outros formatos.
+- Teste uma geração sem fala e uma com fala antes do lote. Código 20104 = a moderação recusou o vídeo-guia: não reenvie nem altere o clipe; faça o plano pelo modo B.
+- Modo A: avise o aluno do risco de direito autoral em toda entrega (§14 da receita).
+
+**Seedance 2.5 pelo Dreamina, outros estilos** (`receitas/seedance.md`, `modelos-de-prompt/take-seedance.md`, `seedance/LEIA-ME.md`)
 - **Antes de escrever qualquer prompt de take**, leia `receitas/seedance-direcao.md` (planta do lugar e câmera) e
   `receitas/seedance-erros.md` (todo erro que já obrigou a regerar, com o conserto). Hook ou conflito em grupo num lugar só:
   `receitas/seedance-hook.md` + `moldes/seedance/blocos_hook.py`. Exemplo completo de direção: `moldes/seedance/exemplos/ia13/`.
@@ -108,6 +120,9 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 - Seedance: o take recria a voz da guia e às vezes atrasa uma fala (até +4 s). Use o áudio do PRÓPRIO take, corte o ar morto
   pelos trechos (`partes`, com velocidade `[a, b, 0.55]` para plano de celular curto demais para ler) e faça a legenda pela
   transcrição do take. Revise pela folha dos cortes REAIS (`folha_real.py`), não pelos tempos previstos.
+- Uma trilha só por filme (`trilha_unica.py`): a música que o Seedance inventa recomeça a cada corte. Ela abaixa por conversa inteira, 12 a 16 dB sob a voz (`mixar.py`).
+- Posicione som e legenda pela duração real de cada pedaço (quadros ÷ fps) e confira com `sincronia.py`; passe o `varrer.py` atrás de sobra de tela verde.
+- Correção pequena: só o trecho, em versão nova. Render de mais de 10 minutos: processo separado da sessão.
 - 1080×1920, 30 fps, −14 LUFS, legenda palavra por palavra (a palavra falada em amarelo), cartela só com claims do site.
 - Antes de entregar, siga o checklist da etapa 12 (`/revisar`).
 
@@ -122,7 +137,7 @@ Nos dois modos, explique o que vai fazer antes de fazer e diga o que custa (cré
 | `moldes/` | ferramentas de um vídeo aprovado de cada tipo. `kit/novo.py` copia para o projeto; você adapta a cópia |
 | `animacao-3d/` | formato `animacao3d`: Remotion + three.js. Código de cada vídeo em `src/videos/<nome>/`; não edite `src/base/` |
 | `assets/3d/` | kits da Kenney baixados pelo aluno (guia `LEIA-ME.md`; catálogo gerado em `CATALOGO.md`) |
-| `receitas/` | o passo a passo de cada formato (o mesmo das aulas) |
+| `receitas/` | o passo a passo de cada formato (o mesmo das aulas). Índice, ordem de leitura e quem vence quando discordam: `receitas/LEIA-ME.md` |
 | `modelos-de-prompt/` | prompts-base: ficha de 3 painéis, cenário, produto, efeito, prompt de animador |
 | `marcas/` | a marca e os produtos (`_modelo/marca.json`) |
 | `projetos/` | os vídeos do aluno (fora do git) |

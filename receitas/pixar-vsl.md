@@ -1,5 +1,7 @@
 # Vídeo-história Pixar 3D (VSL) — receita do ia8 "O Espelho" (01/12/2026)
 
+> Esta é a receita do **Colab** (LTX-2.5). Para animação Pixar no **Seedance**, siga `receitas/animacao-pixar.md` (padrão desde 24/12/2026).
+
 > **Como ler esta receita:** ela conta como o vídeo de exemplo foi feito, com os números reais. Onde aparece `projetos/<nome>/`, troque pelo seu projeto (criado com `python kit/novo.py`). O passo a passo resumido de cada etapa está no `CLAUDE.md` e nas skills; aqui fica o detalhe e o porquê.
 
 Molde: m1707520464419296 (VSL 3D de ~9 min, corte a cada ~2,9 s, metáforas visuais, legenda pequena centralizada,

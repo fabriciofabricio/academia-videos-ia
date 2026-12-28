@@ -38,7 +38,7 @@ with sync_playwright() as p:
         no = est["nos"][chave]["nodeId"]
         pg.goto(url)
         H.ocioso(pg, random.uniform(8, 11))
-        H.clicar(pg, pg.locator(f'[data-testid="rf__node-{no}"]').first)
+        H.clicar(pg, pg.locator(f'[data-testid="rf__node-{no}"], [data-id="{no}"]').first)
         H.ocioso(pg, random.uniform(3, 5))
         ed = pg.locator('.ProseMirror[contenteditable="true"]')
         marcas = re.findall(r"\[\[MOV:([^\]]+)\]\]", ed.inner_text())
@@ -74,7 +74,7 @@ with sync_playwright() as p:
         # o CLI não mostra o prompt: confere recarregando o site (os chips de movimento sobrevivem ao reload = salvo)
         pg.reload()
         H.ocioso(pg, random.uniform(8, 11))
-        H.clicar(pg, pg.locator(f'[data-testid="rf__node-{no}"]').first)
+        H.clicar(pg, pg.locator(f'[data-testid="rf__node-{no}"], [data-id="{no}"]').first)
         H.ocioso(pg, random.uniform(3, 5))
         chips = pg.locator('[data-testid^="composer-chip-generation-extension"]').evaluate_all("e=>e.map(x=>x.innerText.trim())")
         def igual(chip, nome):  # o site encurta rótulos longos no chip: "Rapid…ly In"

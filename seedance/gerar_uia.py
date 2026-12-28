@@ -94,17 +94,38 @@ def ocupado():
     return rod
 
 
-def janela():
+JANELA = os.environ.get("DREAMINA_JANELA", "")  # parte do título do canvas certo, quando há dois projetos abertos ao mesmo tempo
+
+
+def _achar_janela():
     d = Desktop(backend="uia")
     for w in d.windows(class_name="Chrome_WidgetWin_1"):
-        if "Dreamina" not in (w.window_text() or ""):
+        if "Dreamina" not in (w.window_text() or "") or (JANELA and JANELA not in (w.window_text() or "")):
             continue
         cmd = subprocess.run(["powershell", "-NoProfile", "-Command",
                               f"(Get-CimInstance Win32_Process -Filter 'ProcessId={w.process_id()}').CommandLine"],
                              capture_output=True, text=True).stdout
         if "remote-debugging" not in cmd:  # só o Chrome normal do usuário
             return w
-    raise SystemExit("o Chrome do usuário com o canvas do Dreamina não está aberto")
+    return None
+
+
+def janela():
+    w = _achar_janela()
+    if w:
+        return w
+    # 14/12: a janela do canvas foi fechada com a fila rodando -> reabre no Chrome normal (minimizada) e espera carregar
+    url = f"https://dreamina.capcut.com/ai-tool/ai-canvas/{PROJ}"
+    log("a janela do canvas não estava aberta - reabri no Chrome")
+    subprocess.run(["powershell", "-NoProfile", "-Command",
+                    f"Start-Process chrome.exe -ArgumentList '--new-window','{url}' -WindowStyle Minimized"])
+    for _ in range(12):
+        time.sleep(10)
+        w = _achar_janela()
+        if w:
+            time.sleep(15)  # o canvas termina de montar os nós
+            return w
+    raise SystemExit("o Chrome do usuário com o canvas do Dreamina não está aberto (e não consegui reabrir)")
 
 
 def coberto(w):
@@ -158,6 +179,7 @@ def pausa(a, b):
 
 
 def destino(tid):
+    TAKES.mkdir(parents=True, exist_ok=True)  # 18/12: sem a pasta o download do CLI falhava calado
     alvo = TAKES / f"{tid}_seedance_2.5.mp4"
     if (TAKES / f"{tid}_seedance_2.5_draft.mp4").exists():  # take já aprovado (ex.: t06f): a nova geração não toma o lugar dele
         alvo = TAKES / f"{tid}_seedance_2.5_v2.mp4"
@@ -187,7 +209,7 @@ def gerar(tid):
     w = janela()
     w.set_focus()
     pausa(1.5, 3)
-    # 14/12 (ia13): o usuário usava o PC com um vídeo em picture-in-picture (janela sempre por cima) em cima do canvas; o clique
+    # 14/12: o usuário usava o PC com um vídeo em picture-in-picture (janela sempre por cima) em cima do canvas; o clique
     # de mouse cairia nele. Espera a área do canvas ficar descoberta, sem mexer na janela do usuário.
     t_esp = time.time()
     def cob_estavel():  # 14/12: o PiP some por um instante quando o Chrome troca o foco; exige 2 leituras livres seguidas
@@ -205,8 +227,22 @@ def gerar(tid):
     pausa(1, 2)
     keyboard.send_keys("{ESC}")  # 14/12: fecha o painel do nó anterior (a roda do mouse em cima dele rola o painel, não o canvas)
     pausa(1, 2)
+    # 18/12: o canvas reaberto veio com a barra lateral "Asset management" aberta; a roda do mouse rolava a lista de
+    # assets e o nó nunca aparecia ("não achei") -> fecha a barra antes de procurar
+    try:
+        jr_ = w.rectangle()
+        el = Desktop(backend="uia").from_point(jr_.left + 300, jr_.top + 700)
+        if "assets-sidebar" in (el.element_info.class_name or ""):
+            bt = [e for e in w.descendants(control_type="Button") if e.window_text() == "Asset management"]
+            if bt:
+                rb = bt[0].rectangle()
+                mouse.click(coords=(rb.mid_point().x, rb.mid_point().y))
+                log(f"{tid}: fechei a barra lateral de assets (ela tomava a rolagem do canvas)")
+                pausa(2, 3)
+    except Exception as e:
+        log(f"{tid}: não consegui conferir a barra de assets ({e})")
     no = [e for e in w.descendants(control_type="Group") if (e.window_text() or "").startswith(f"Videos node: {tid} ")]
-    # 14/12 (ia13): o canvas só expõe na acessibilidade os nós perto da área visível (e com zoom de 12%, nenhum).
+    # 14/12: o canvas só expõe na acessibilidade os nós perto da área visível (e com zoom de 12%, nenhum).
     # Nó não achado -> zoom ~29% pelo menu "Zoom options" (UIA, sem mouse) e rola o canvas procurando: desce, sobe, lados.
     def achar():
         return [e for e in w.descendants(control_type="Group") if (e.window_text() or "").startswith(f"Videos node: {tid} ")]
@@ -222,7 +258,13 @@ def gerar(tid):
             tx = textos(w)
         item = [e for e, t, n in tx if t == "MenuItem" and n == alvo]
         if item:
-            item[0].invoke()
+            try:
+                item[0].invoke()
+            except Exception:  # 18/12: item do menu sem padrão Invoke (NULL COM) -> clica com o mouse; senão fecha o menu
+                try:
+                    item[0].click_input()
+                except Exception:
+                    keyboard.send_keys("{ESC}")
             pausa(2, 3)
 
     if not no:
@@ -259,9 +301,21 @@ def gerar(tid):
     jr = w.rectangle()
 
     def visivel(r):
-        # 14/12 (ia13): o painel do nó abre ABAIXO dele e, com prompt longo, passava da borda da tela (Unlimited não ligava):
+        # 14/12: o painel do nó abre ABAIXO dele e, com prompt longo, passava da borda da tela (Unlimited não ligava):
         # o nó tem de ficar na faixa de cima da janela
         return jr.left + 80 < r.mid_point().x < jr.right - 420 and jr.top + 170 < r.mid_point().y < jr.top + 360
+
+    # 14/12: com zoom alto (100% + escala do Windows) o nó tem ~700 px de altura e nunca cabe na faixa de cima com o painel
+    # embaixo -> reduz o zoom pelo menu (sem mouse) até o nó ficar baixo
+    for _ in range(5):
+        if no[0].rectangle().height() <= 420:
+            break
+        zoom("Zoom Out")
+        no = [e for e in achar() if "_draft]" not in (e.window_text() or "")] or achar()
+        if not no:
+            log(f"{tid}: o nó sumiu ao reduzir o zoom - parei")
+            return False
+        log(f"{tid}: nó grande demais na tela - Zoom Out ({no[0].rectangle().height()} px)")
 
     # 12/12: nó fora da tela -> rola o canvas com a roda do mouse num ponto vazio (1 dente = ~125 px; Shift = lateral)
     for _ in range(14):
@@ -311,7 +365,7 @@ def gerar(tid):
     preco0 = any(n.startswith("Current price 0.") for n in nomes)
     sw = [e for e, t, n in tx if t == "Button" and n == "Unlimited"]
     if sw and sw[-1].iface_toggle.CurrentToggleState != 1:
-        # 14/12 (ia13): o retângulo do painel vem defasado depois de rolar o canvas (o clique caía na barra de tarefas);
+        # 14/12: o retângulo do painel vem defasado depois de rolar o canvas (o clique caía na barra de tarefas);
         # o padrão Toggle da acessibilidade liga sem mouse e atualiza as posições do painel
         sw[-1].iface_toggle.Toggle()
         pausa(2.5, 4)
@@ -333,6 +387,8 @@ def gerar(tid):
     novo = None
     # 12/12: click_input() (aperta e solta no mesmo instante) só deixou o mouse em cima do botão. Clique de gente: chega
     # devagar, para, aperta, segura ~0,1 s e solta. Se em 25 s não aparecer recurso novo, tenta UMA vez pelo Invoke da UIA.
+    base_txt = {n for _, _, n in textos(w)}  # 18/12: textos novos que surgirem depois do clique (aviso/toast) vão para o log
+    novos_txt = []
     for jeito in ("mouse", "invoke"):
         b0 = [e for e, t, n in textos(w) if t == "Button" and n == "Generate"]
         if not b0:
@@ -360,14 +416,16 @@ def gerar(tid):
             if len(v) > len(antes):
                 novo = v[-1]
                 break
-            if any("unusual activity" in n.lower() for _, _, n in textos(w)):
+            tx_ = [n for _, _, n in textos(w)]
+            novos_txt += [n[:160] for n in tx_ if n not in base_txt and n[:160] not in novos_txt]
+            if any("unusual activity" in n.lower() for n in tx_):
                 break
         if novo or any("unusual activity" in n.lower() for _, _, n in textos(w)):
             break
     if not novo:
         msg = [n for _, _, n in textos(w) if "unusual" in n.lower() or "try again" in n.lower()]
         PARAR.write_text(f"{tid}: não gerou pelo Chrome do usuário: {msg[:2]}", encoding="utf-8")
-        log(f"{tid}: NÃO GEROU {msg[:2]} - parei tudo")
+        log(f"{tid}: NÃO GEROU {msg[:2]} - parei tudo; textos novos na tela: {novos_txt[:12]}")
         return False
     s1 = saldo()
     if s0 >= 0 and s1 >= 0 and s1 < s0:

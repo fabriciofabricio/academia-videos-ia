@@ -7,6 +7,9 @@ description: Faz o checklist de entrega e conduz a rodada de notas do vídeo. Us
 
 ## Checklist de entrega
 - [ ] 1080×1920, 30 fps, −14 LUFS (`ffprobe` e `ebur128`).
+- [ ] Boca e voz juntas no começo, no meio e no fim (`sincronia.py`); nenhuma sobra de tela verde (`varrer.py`).
+- [ ] A música não cobre a fala nem recomeça nos cortes.
+- [ ] Formato `pixar`: `verificar.py` e `medir_filme.py` passaram; no modo A, o aluno foi avisado do risco de direito autoral.
 - [ ] Legenda bate com a fala e não cobre rosto nem produto.
 - [ ] Cartela e falas só com promessas do site, lido há menos de 14 dias.
 - [ ] Nenhum take com defeito à vista: mão a mais, rosto trocado, objeto sumindo, boca mexendo em quem não fala.
